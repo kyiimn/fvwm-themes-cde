@@ -1,0 +1,20 @@
+FuncFvwmSetFont-WindowTitle * "xft:NanumMyeongjo:size=10:antialias=True"
+FuncFvwmSetFont-IconTitle   * "xft:NanumMyeongjo:size=10:antialias=True"
+
+Style "*"	BorderWidth 5, HandleWidth 6
+Style "*"	MWMBorder, DepressableBorder
+
+BorderStyle	Simple
+
+TitleStyle	Centered
+TitleStyle	-- Raised
+
+ButtonStyle	All -- Raised
+
+AddToFunc   FuncFvwmReloadDecor
++ I FuncFvwmSetFont-WindowTitle * "xft:NanumMyeongjo:size=10:antialias=True"
++ I FuncFvwmSetFont-IconTitle   * "xft:NanumMyeongjo:size=10:antialias=True"
++ I BorderStyle	Simple
++ I TitleStyle	-- Raised
++ I ButtonStyle	All -- Raised
++ I FuncFvwmOverRideWindowLook

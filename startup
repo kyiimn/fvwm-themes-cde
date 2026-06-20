@@ -1,0 +1,23 @@
+PipeRead `xdg_menu --format fvwm2 | sed 's/xterm -e/kitty -e/g'`
+
+SetEnv LANG ko_KR.UTF-8
+SetEnv LC_ALL ko_KR.UTF-8
+SetEnv LC_CTYPE ko_KR.UTF-8
+
+SetEnv QT_QPA_PLATFORMTHEME qt6ct
+SetEnv QT_QPA_PLATFORMTHEME_QT6 qt6ct
+
+SetEnv QT_IM_MODULE ibus
+SetEnv GTK_IM_MODULE ibus
+SetEnv SDL_IM_MODULE ibus
+SetEnv GLFW_IM_MODULE ibus
+SetEnv INPUT_METHOD ibus
+SetEnv XMODIFIERS @im=ibus
+
+Exec exec ibus-daemon -drx
+
+Exec exec xeyes
+
+Exec exec 1password --silent
+
+Exec exec telegram-desktop -startintray

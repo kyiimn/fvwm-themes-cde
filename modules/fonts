@@ -1,0 +1,12 @@
+FuncFvwmSetFont-ModuleTips FvwmPager-Single BalloonFont \
+	"xft:NanumMyeongjo:size=12:antialias=True"
+FuncFvwmSetFont-ModuleTips FvwmPager-Desker BalloonFont \
+	"xft:NanumMyeongjo:size=12:antialias=True"
+
+FuncFvwmSetFont-ModuleSmall FvwmPager-Single SmallFont \
+	"xft:NanumMyeongjo:size=8:antialias=True"
+FuncFvwmSetFont-ModuleSmall FvwmPager-Desker SmallFont \
+	"xft:NanumMyeongjo:size=8:antialias=True"
+
+*FvwmPager-Single: Font none
+*FvwmPager-Desker: Font none
