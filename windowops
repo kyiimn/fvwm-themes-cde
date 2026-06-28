@@ -1,0 +1,275 @@
+# =============================================================================
+# windowops — 창 조작 메뉴 (마우스 버튼 / 타이틀바 / 스크린세이버)
+# menus와 panel에서 분리
+# =============================================================================
+
+# ----------------------------------------------------------------------------
+# Move to Page / Quick Move (panel에서 이동, 중복 정의 방지용 DestroyMenu)
+# ----------------------------------------------------------------------------
+
+DestroyMenu  MenuFvwmWindowMove
+AddToMenu    MenuFvwmWindowMove "Move to ..." Title
++ "&Right	Page%menu/window-move.xpm%" AnimatedMove w+100 w
++  "&Left	Page%menu/window-move.xpm%" AnimatedMove w-100 w
+
+AddToMenu    MenuFvwmWindowGroupOps "Quick move to ..." Title
++ "&Right	Page%menu/window-move.xpm%" Pick All ($r) MoveToPage +1p +0p
++  "&Left	Page%menu/window-move.xpm%" Pick All ($r) MoveToPage -1p +0p
+
+# FvwmPager 서브메뉴 (Desk 이동)
+AddToMenu MenuFvwmWindowMove "" Nop
++ "Desk 0%menu/window-move.xpm%"	MoveToDesk 0 0
++ "Desk 1%menu/window-move.xpm%"	MoveToDesk 0 1
++ "Desk 2%menu/window-move.xpm%"	MoveToDesk 0 2
++ "Desk 3%menu/window-move.xpm%"	MoveToDesk 0 3
+
+AddToMenu MenuFvwmWindowGroupQuickMove "" Nop
++ "Desk 0%menu/window-move.xpm%"	Pick All ($r) MoveToDesk 0 0
++ "Desk 1%menu/window-move.xpm%"	Pick All ($r) MoveToDesk 0 1
++ "Desk 2%menu/window-move.xpm%"	Pick All ($r) MoveToDesk 0 2
++ "Desk 3%menu/window-move.xpm%"	Pick All ($r) MoveToDesk 0 3
+
+# ----------------------------------------------------------------------------
+# Window Operations — 전체 메뉴 (Alt-F3 / 마우스 3)
+# ----------------------------------------------------------------------------
+
+DestroyMenu MenuFvwmWindowOps
+AddToMenu   MenuFvwmWindowOps "Window Operations" Title
++ "&Move%menu/window-move.xpm%"                 Move
++ "&Resize%menu/window-resize.xpm%"             Resize
++ "(De)&Iconify%menu/window-iconify.xpm%"       Iconify
++ "(Un)Ma&ximize%menu/window-maximize.xpm%"     Maximize
++ "(Un)Shade%menu/window-shade.xpm%"            WindowShade
++ "(Un)Stick%menu/window-stick.xpm%"            Stick
++ "R&aise%menu/window-raise.xpm%"               Raise
++ "&Lower%menu/window-lower.xpm%"               Lower
++ "" Nop
++ "&Delete%menu/window-delete.xpm%"             Delete
++ "&Close%menu/window-close.xpm%"               Close
++ "Destroy%menu/window-destroy.xpm%"            Destroy
++ "" Nop
++ "Move to Page%menu/window-move.xpm%"          Popup MenuFvwmWindowMove
++ "Group Operations%menu/windows.xpm%"          Popup MenuFvwmWindowGroupOps
++ "Window Style%menu/window.xpm%"               Popup MenuFvwmWindowStyle
++ "Maximize Window%menu/window-maximize.xpm%"   Popup MenuFvwmWindowMaximize
++ "Refresh Window%menu/refresh.xpm%"         	Popup MenuFvwmWindowRefresh
++ "Rearrange All%menu/refresh.xpm%"          	Popup MenuFvwmRearrangeWindows
++ "Window Utility%menu/utility.xpm%"            Popup MenuFvwmWindowUtility
++ "" Nop
++ "Identify%menu/window-identify.xpm%"          Module FvwmIdent
++ "Switch to...%menu/windows.xpm%"              WindowList
+
+# ----------------------------------------------------------------------------
+# Window Operations — 타이틀바 버튼용 축소 메뉴 (버튼 1 좌클릭)
+# ----------------------------------------------------------------------------
+
+DestroyMenu MenuFvwmWindowOps2
+AddToMenu   MenuFvwmWindowOps2
++ "Restore	Alt-F6%menu/window.xpm%"           FuncFvwmRestore
++ "&Move	Alt-F7%menu/window-move.xpm%"      Move
++ "&Resize	Alt-F8%menu/window-resize.xpm%"    Resize
++ "&Iconify	Alt-F9%menu/window-iconify.xpm%"   Iconify
++ "Ma&ximize	Alt-F10%menu/window-maximize.xpm%" Maximize
++ "R&aise	Alt-F5%menu/window-raise.xpm%"     RaiseLower
++ "" Nop
++ "&Close	Alt-F4%menu/window-close.xpm%"     Close
++ "" Nop
++ "Identify	Alt-F11%menu/window-identify.xpm%" Module FvwmIdent
++ "More&...	Alt-F3%menu/window.xpm%"           Menu MenuFvwmWindowOps This 0 0
+
+# ----------------------------------------------------------------------------
+# Window Operations — 아이콘 없는 버전 (mwm 스타일)
+# ----------------------------------------------------------------------------
+
+DestroyMenu MenuFvwmWindowOps3
+AddToMenu   MenuFvwmWindowOps3
++ "Restore	Alt-F6"  FuncFvwmRestore
++ "&Move	Alt-F7"  Move
++ "&Resize	Alt-F8"  Resize
++ "&Iconify	Alt-F9"  Iconify
++ "Ma&ximize	Alt-F10" Maximize
++ "R&aise	Alt-F5"  RaiseLower
++ "" Nop
++ "&Close	Alt-F4"  Close
++ "" Nop
++ "Identify	Alt-F11" Module FvwmIdent
++ "More&...	Alt-F3"  Menu MenuFvwmWindowOps This 0 0
+
+# ----------------------------------------------------------------------------
+# Resource Group Operations (버튼 1 우클릭)
+# ----------------------------------------------------------------------------
+
+DestroyMenu  MenuFvwmWindowGroupOps
+AddToMenu    MenuFvwmWindowGroupOps "Resource Group Ops" Title
++ "&Iconify%menu/window-iconify.xpm%"   Pick All ($r) Iconify on
++ "De&Iconify%menu/window-iconify.xpm%" Pick All ($r) Iconify off
++ "&Shade%menu/window-shade.xpm%"       Pick All ($r) WindowShade on
++ "Un&Shade%menu/window-shade.xpm%"     Pick All ($r) WindowShade off
++ "R&aise%menu/window-raise.xpm%"       Pick All ($r) Raise
++ "Lo&wer%menu/window-lower.xpm%"       Pick All ($r) Lower
++ "" Nop
++ "&Delete%menu/window-delete.xpm%"     Pick All ($r) Delete
++ "&Close%menu/window-close.xpm%"       Pick All ($r) Close
++ "Destroy%menu/window-destroy.xpm%"    Pick All ($r) Destroy
++ "" Nop
++ "Quick Move To ...%menu/window-move.xpm%" Popup MenuFvwmWindowGroupQuickMove
+
+# ----------------------------------------------------------------------------
+# Window Style 메뉴
+# ----------------------------------------------------------------------------
+
+DestroyMenu MenuFvwmWindowStyle
+AddToMenu   MenuFvwmWindowStyle "Window Style" Title
++ "%menu/window.xpm%TitleAtTop"    WindowStyle TitleAtTop
++ "%menu/window.xpm%TitleAtBottom" WindowStyle TitleAtBottom
++ "%menu/window.xpm%Title"         WindowStyle Title
++ "%menu/window.xpm%NoTitle"       WindowStyle NoTitle
++ "" Nop
++ "%menu/window.xpm%FvwmBorder"           WindowStyle FvwmBorder
++ "%menu/window.xpm%MWMBorder"            WindowStyle MWMBorder
++ "%menu/window.xpm%DepressableBorder"    WindowStyle DepressableBorder
++ "%menu/window.xpm%FirmBorder"           WindowStyle FirmBorder
++ "%menu/window.xpm%Handles"              WindowStyle Handles
++ "%menu/window.xpm%NoHandles"           WindowStyle NoHandles
++ "%menu/window.xpm%BorderWidth 0"        WindowStyle BorderWidth 0
++ "%menu/window.xpm%BorderWidth 5"        WindowStyle BorderWidth 5
++ "%menu/window.xpm%HandleWidth 0"        WindowStyle HandleWidth 0
++ "%menu/window.xpm%HandleWidth 7"        WindowStyle HandleWidth 7
++ "" Nop
++ "%menu/window-resize.xpm%ResizeOpaque"  WindowStyle ResizeOpaque
++ "%menu/window-resize.xpm%ResizeOutline" WindowStyle ResizeOutline
++ "%menu/mouse.xpm%SloppyFocus"           WindowStyle SloppyFocus
++ "%menu/mouse.xpm%ClickToFocus"          WindowStyle ClickToFocus
++ "%menu/mouse.xpm%MouseFocus"            WindowStyle MouseFocus
++ "%menu/mouse.xpm%NeverFocus"            WindowStyle NeverFocus
+
+# ----------------------------------------------------------------------------
+# Maximize Window 메뉴
+# ----------------------------------------------------------------------------
+
+DestroyMenu MenuFvwmWindowMaximize
+AddToMenu   MenuFvwmWindowMaximize "Maximize Window" Title
++ "%menu/window-maximize.xpm%Maximize Fully	Alt-F10" Maximize On 100 100
++ "%menu/window-maximize.xpm%Unmaximize 	Alt-F10" Maximize Off
++ "" Nop
++ "%menu/window-maximize.xpm%Maximize Partially" \
+	Pick FuncFvwmSimpleMaximizePartially On
++ "%menu/window-maximize.xpm%Maximize Vertically" \
+	Pick FuncFvwmSimpleMaximizeVertically On
++ "%menu/window-maximize.xpm%Maximize Horizontally" \
+	Pick FuncFvwmSimpleMaximizeHorizontally On
++ "" Nop
++ "%menu/window-maximize.xpm%Maximize Grow"        Maximize On grow grow
++ "%menu/window-maximize.xpm%Maximize Grow Vert."  Maximize On    0 grow
++ "%menu/window-maximize.xpm%Maximize Grow Horiz." Maximize On grow    0
++ "" Nop
++ "%menu/window-maximize.xpm%Maximize Full Screen	Shift-Ctrl-F11" Pick FuncFvwmMaximizeFullScreen
++ "%menu/window-maximize.xpm%Unmaximize Full Screen	Shift-Ctrl-F11" Pick FuncFvwmMaximizeFullScreen
+
+# ----------------------------------------------------------------------------
+# Refresh Window 메뉴
+# ----------------------------------------------------------------------------
+
+DestroyMenu MenuFvwmWindowRefresh
+AddToMenu   MenuFvwmWindowRefresh "Refresh Window" Title
++ "%menu/refresh.xpm%RefreshWindow"    RefreshWindow
++ "%menu/refresh.xpm%RecaptureWindow"  RecaptureWindow
++ "%menu/refresh.xpm%PlaceAgain"       PlaceAgain anim
++ "" Nop
++ "%menu/window.xpm%Restore"              FuncFvwmRestore
+
+# ----------------------------------------------------------------------------
+# Rearrange Windows 메뉴
+# ----------------------------------------------------------------------------
+
+DestroyMenu MenuFvwmRearrangeWindows
+AddToMenu   MenuFvwmRearrangeWindows "Rearrange Windows" Title
++ "%menu/refresh.xpm%&Cascade" FvwmRearrange -cascade -m 3 3 -incx 2
++ "%menu/refresh.xpm%&PlaceAgain" All (CurrentPage !Sticky) PlaceAgain anim
++ "" Nop
++ "%menu/refresh.xpm%Tile &horizontally" FvwmRearrange -tile -h -m 2 2 98 98
++ "%menu/refresh.xpm%Tile &vertically"   FvwmRearrange -tile    -m 2 2 98 98
++ "" Nop
++ "%menu/refresh.xpm%Arrange Icons" All (CurrentDesk Iconic) RecaptureWindow
+
+# ----------------------------------------------------------------------------
+# Window Utility 메뉴 (스크린샷, 프린트, 레이어, 스크롤바)
+# ----------------------------------------------------------------------------
+
+DestroyMenu MenuFvwmWindowUtility
+AddToMenu   MenuFvwmWindowUtility "Window Utility" Title
++ "%menu/window.xpm%Create &Screenshot"   Pick (CirculateHit) FuncFvwmWindowCreateScreenshot
++ "%menu/display.xpm%&Desktop Screenshot" Pick (CirculateHit) FuncFvwmDesktopCreateScreenshot
++ "" Nop
++ "%menu/printing.xpm%&Print"             Pick (CirculateHit) FuncFvwmWindowPrint
++ "%menu/printing.xpm%Print &Reverse"     Pick (CirculateHit) FuncFvwmWindowPrintReverse
++ "" Nop
++ "%menu/window-raise.xpm%StaysOnTop"     Pick (CirculateHit) Layer 0 6
++ "%menu/window-raise.xpm%Layer +1"       Pick (CirculateHit) Layer +1
++ "%menu/window.xpm%StaysPut"             Pick (CirculateHit) Layer 0 4
++ "%menu/window-lower.xpm%Layer -1"       Pick (CirculateHit) Layer -1
++ "%menu/window-lower.xpm%StaysOnBottom"  Pick (CirculateHit) Layer 0 2
++ "" Nop
++ "%menu/window-resize.xpm%Scroll&Bar (1/2 app)"  Pick Module FvwmScroll 2 2
++ "%menu/window-resize.xpm%ScrollBar (&75%% scr)" Pick Module FvwmScroll 75p 75p
+
+# ----------------------------------------------------------------------------
+# Window Utility 관련 함수
+# ----------------------------------------------------------------------------
+
+DestroyFunc FuncFvwmRaiseAndExec
+AddToFunc   FuncFvwmRaiseAndExec
++ I Raise
++ I Exec $*
+
+DestroyFunc FuncFvwmWindowPrint
+AddToFunc   FuncFvwmWindowPrint
++ I FuncFvwmRaiseAndExec which xdpr >/dev/null 2>&1 && (xdpr -id $[w.id]; true) || (import -window $[w.id] - | lpr)
+
+DestroyFunc FuncFvwmWindowPrintReverse
+AddToFunc   FuncFvwmWindowPrintReverse
++ I FuncFvwmRaiseAndExec which xdpr >/dev/null 2>&1 && (xdpr 1/2 -h -rv -id $[w.id]; true) || (import -window $[w.id] -rotate 90 - | lpr)
+
+DestroyFunc FuncFvwmWindowCreateScreenshot
+AddToFunc   FuncFvwmWindowCreateScreenshot
++ I FuncFvwmShowMessage "Screenshot Info for window $[w.id]" "You should have 'import' utility from ImageMagick.^nCheck the screenshot in /tmp/$USER-shot-window-$[w.id].png"
++ I Wait "Screenshot Info for window $[w.id]"
++ I FuncFvwmRaiseAndExec import -frame -window $[w.id] /tmp/$USER-shot-window-$[w.id].png
+
+DestroyFunc FuncFvwmDesktopCreateScreenshot
+AddToFunc   FuncFvwmDesktopCreateScreenshot
++ I Pick (CirculateHit) Nop
++ I PipeRead `import -window root /tmp/$USER-shot-desktop.png`
++ I FuncFvwmShowMessage "Screenshot Info for the desktop" "You should have 'import' utility from ImageMagick.^nCheck the screenshot in /tmp/$USER-shot-desktop.png"
+
+# ----------------------------------------------------------------------------
+# ScreenSaver 메뉴
+# ----------------------------------------------------------------------------
+
+DestroyMenu MenuFvwmScreenSaver
+AddToMenu   MenuFvwmScreenSaver "Screen Saver" Title
++ MissingSubmenuFunction FuncFvwmMenuXlock
++ "Screen Saver%menu/display.xpm%" Exec xlock -nolock -nice 19 -mode random
++ "Screen Locker%menu/lock.xpm%"   Exec xlock -nice 19 -mode random
++ "" Nop
++ "Screen Saver Modes%menu/display.xpm%" Popup MenuXlockSaver
++ "Screen Locker Modes%menu/lock.xpm%"   Popup MenuXlockLocker
++ "" Nop
++ "(Re)start &XscreenSaver%menu/display.xpm%" Exec xscreensaver-command -exit ; exec xscreensaver -no-splash
++ "&Stop XscreenSaver%menu/choice-no.xpm%" Exec exec xscreensaver-command -exit
++ "XscreenSaver &Demo%menu/display.xpm%" Exec xscreensaver-command -exit ; exec xscreensaver; exec xscreensaver-command -demo
++ "" Nop
++ "&Locked XscreenSaver%menu/lock.xpm%" Exec exec xscreensaver-command -lock
++ "&Activate XscreenSaver%menu/display.xpm%" Exec exec xscreensaver-command -activate
+
+DestroyFunc FuncFvwmMenuXlock
+AddToFunc   FuncFvwmMenuXlock
++ I FuncFvwm$0
+
+DestroyFunc FuncFvwmMenuXlockSaver
+AddToFunc   FuncFvwmMenuXlockSaver
++ I PipeRead 'fvwm-menu-xlock --name MenuXlockSaver --title "Screen Saver Modes" --icon-item menu/display.xpm --special-first -- -nice 19 -nolock'
+
+DestroyFunc FuncFvwmMenuXlockLocker
+AddToFunc   FuncFvwmMenuXlockLocker
++ I PipeRead 'fvwm-menu-xlock --name MenuXlockLocker --title "Screen Locker Modes" --icon-item menu/lock.xpm --special-first -- -nice 19'

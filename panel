@@ -1,0 +1,380 @@
+# =============================================================================
+# panel — CDE 패널 설정 (Large Panel)
+# 원본: themes/cde/modules/buttonbar/large + modules/main + modules/styles
+#        + modules/fonts + modules/FvwmPager
+# MenuFvwmWindowMove / MenuFvwmWindowGroupOps 는 windowops 로 이동
+# =============================================================================
+
+DeskTopSize 1 1
+
+# ----------------------------------------------------------------------------
+# CenterPanel (workspace 전환 버튼 1~4 + lock/restart/exit)
+# ----------------------------------------------------------------------------
+
+DestroyModuleConfig FvwmButton-CenterPanel: *
+
+*FvwmButton-CenterPanel: Colorset 10
+*FvwmButton-CenterPanel: Rows 12
+*FvwmButton-CenterPanel: Columns 17
+*FvwmButton-CenterPanel: BoxSize fixed
+*FvwmButton-CenterPanel: Font "Shadow=1 0 SE:xft:NanumMyeongjo:size=10:antialias=True"
+*FvwmButton-CenterPanel: (6x4+2+1, Title "One", Left, Frame 2, Colorset 24, PressColorset 25, Action Desk 0 0)
+*FvwmButton-CenterPanel: (6x4+9+1, Title "Two", Left, Frame 2, Colorset 24, PressColorset 25, Action Desk 0 1)
+*FvwmButton-CenterPanel: (6x4+2+7, Title "Three", Left, Frame 2, Colorset 24, PressColorset 25, Action Desk 0 2)
+*FvwmButton-CenterPanel: (6x4+9+7, Title "Four", Left, Frame 2, Colorset 24, PressColorset 25, Action Desk 0 3)
+*FvwmButton-CenterPanel: (2x6+0+0, Frame 0, ActiveColorset 28, PressColorset 12, Icon module/large/panel-lock.xpm, Action FuncFvwmWmLock, Action (Mouse 2) FuncFvwm2WmLock, Action (Mouse 3) FuncFvwm3WmLock)
+*FvwmButton-CenterPanel: (2x6+0-0, Frame 0, ActiveColorset 28, PressColorset 12, Icon module/large/panel-arrow.xpm, Action Module FvwmPager -transient FvwmPager-Desker 0 3)
+*FvwmButton-CenterPanel: (2x6-0+0, Frame 0, ActiveColorset 28, PressColorset 12, Icon module/large/panel-lite.xpm, Action FuncFvwmWmRestart, Action (Mouse 2) FuncFvwm2WmRestart, Action (Mouse 3) FuncFvwm3WmRestart)
+*FvwmButton-CenterPanel: (2x6-0-0, Frame 0, ActiveColorset 28, PressColorset 12, Icon module/large/panel-exit.xpm, Action 'Menu MenuFvwmQuit rectangle $widthx$height+$left+$top o+50 -100m')
+
+# ----------------------------------------------------------------------------
+# Main Panel (FvwmButtons-Panel)
+# ----------------------------------------------------------------------------
+
+DestroyModuleConfig FvwmButtons-Panel: *
+
+PipeRead 'echo "*FvwmButtons-Panel: Geometry 860x77+"`expr "(" $[vp.width] - 860 ")" / 2`"-0"'
+*FvwmButtons-Panel: Colorset 10
+*FvwmButtons-Panel: Rows 9
+*FvwmButtons-Panel: Columns 43
+*FvwmButtons-Panel: BoxSize fixed
+
+*FvwmButtons-Panel: (15x9+14+0, Frame 1, Swallow "FvwmButton-CenterPanel" "Module FvwmButtons FvwmButton-CenterPanel")
+*FvwmButtons-Panel: (1x2+13+0, Frame 1, Colorset 10)
+*FvwmButtons-Panel: (1x2+29+0, Frame 1, Colorset 10)
+*FvwmButtons-Panel: (1x2+0+0, Frame 1, Icon module/large/panel-menu.xpm, \
+	Padding 0 0, Colorset 10, ActiveColorset 28, Action 'Next (FvwmButtons-Panel, CirculateHit) Menu MenuFvwmWindowOps2 rectangle $widthx$height+$left+$top o+0 -100m')
+*FvwmButtons-Panel: (1x7+0+2, Frame 1, Icon module/large/panel-handle.xpm, \
+	Padding 0 0, Colorset 10, ActiveColorset 28, Action 'Next (FvwmButtons-Panel, CirculateHit) Move')
+*FvwmButtons-Panel: (1x2-0+0, Frame 1, Icon module/large/panel-iconify.xpm, \
+	Padding 0 0, Colorset 10, ActiveColorset 28, Action 'Next (FvwmButtons-Panel, CirculateHit) Iconify')
+*FvwmButtons-Panel: (1x7-0+2, Frame 1, Icon module/large/panel-handle.xpm, \
+	Padding 0 0, Colorset 10, ActiveColorset 28, Action 'Next (FvwmButtons-Panel, CirculateHit) Move')
+*FvwmButtons-Panel: (3x2+1+0, Frame 1, Colorset 10)
+*FvwmButtons-Panel: (3x7+1+2, Frame 0, Padding 0 0, Swallow "xclock" `Exec exec xclock -geometry 1x1-3000-3000 -bg "#ADB5C6" -fg black -hd black -hl black -norender`)
+*FvwmButtons-Panel: (3x2+4+0, Frame 1, Icon module/large/panel-arrow.xpm, Padding 1 1, Colorset 10, ActiveColorset 28, Action 'Menu "xdg_menu-System" rectangle $widthx$height+$left+$top o+50 -100m')
+*FvwmButtons-Panel: (3x7+4+2, Frame 0, Padding 0 0, ActiveColorset 28, PressColorset 12, Icon module/large/terminal.xpm, Action FuncFvwmTerminal, Action (Mouse 2) FuncFvwm2Terminal, Action (Mouse 3) FuncFvwm3Terminal)
+*FvwmButtons-Panel: (3x2+7+0, Frame 1, Icon module/large/panel-arrow.xpm, Padding 1 1, Colorset 10, ActiveColorset 28, Action 'Menu "xdg_menu-Accessories" rectangle $widthx$height+$left+$top o+50 -100m')
+*FvwmButtons-Panel: (3x7+7+2, Frame 0, Padding 0 0, ActiveColorset 28, PressColorset 12, Icon module/large/folders.xpm, Action FuncFvwmFileManager, Action (Mouse 2) FuncFvwm2FileManager, Action (Mouse 3) FuncFvwm3FileManager)
+*FvwmButtons-Panel: (3x2+10+0, Frame 1, Icon module/large/panel-arrow.xpm, Padding 1 1, Colorset 10, ActiveColorset 28, Action 'Menu "xdg_menu-Internet" rectangle $widthx$height+$left+$top o+50 -100m')
+*FvwmButtons-Panel: (3x7+10+2, Frame 0, Padding 0 0, ActiveColorset 28, PressColorset 12, Icon module/large/netscape.xpm, Action FuncFvwmWWW, Action (Mouse 2) FuncFvwm2WWW, Action (Mouse 3) FuncFvwm3WWW)
+*FvwmButtons-Panel: (3x2+30+0, Frame 1, Icon module/large/panel-arrow.xpm, Padding 1 1, Colorset 10, ActiveColorset 28, Action 'Menu MenuFvwmRoot rectangle $widthx$height+$left+$top o+50 -100m', Action (Mouse 2) 'Menu MenuFvwmConfiguration rectangle $widthx$height+$left+$top o+50 -100m')
+*FvwmButtons-Panel: (3x7+30+2, Frame 0, Padding 0 0, ActiveColorset 28, PressColorset 12, Icon module/large/configuration.xpm, Action Menu MenuFvwmRoot rectangle $widthx$height+$left+$top o+50 -100m)
+*FvwmButtons-Panel: (3x2+33+0, Frame 1, Colorset 10)
+*FvwmButtons-Panel: (3x7+33+2, Frame 0, Padding 0 0, ActiveColorset 28, PressColorset 12, Icon module/large/development.xpm, Action Exec exec antigravity-ide)
+*FvwmButtons-Panel: (3x2+36+0, Frame 1, Colorset 10)
+*FvwmButtons-Panel: (3x7+36+2, Frame 0, Padding 0 0, ActiveColorset 28, PressColorset 12, Icon $[FVWM_USERDIR]/images/logviewer.png, Action Exec exec dbeaver)
+*FvwmButtons-Panel: (3x2+39+0, Frame 1, Colorset 10)
+*FvwmButtons-Panel: (3x7+39+2, Frame 0, Padding 0 0, ActiveColorset 28, PressColorset 12, Icon $[FVWM_USERDIR]/images/multimedia-volume-control.png, Action Exec exec pavucontrol)
+
+# ----------------------------------------------------------------------------
+# 아이콘 관련 설정 (modules/main)
+# ----------------------------------------------------------------------------
+
+# CDE-style iconified window appearance:
+# - 48x48 icon images with 3D beveled (recessed) tile frame
+# - Label text below icon image, inside the beveled label area
+# - Icons auto-placed in a grid from bottom-left, filling upward
+# - Background plate behind icon image (Colorset-based)
+# - Matches NsCDE's verified CDE icon placement and visual style
+Style "*" IconBox screen w 10 80 -130 -100, IconGrid 78 72, IconFill bottom left
+Style "*" SlipperyIcon, IconTitle
+Style "*" IconSize 48 48 64 64
+
+# Default icon for windows without an icon (CDE-style fallback)
+DefaultIcon $[FVWM_USERDIR]/images/48x48-infox/unknown.xpm
+
+# ----------------------------------------------------------------------------
+# 모듈 시작/정지 함수 (modules/main)
+# ----------------------------------------------------------------------------
+
+DestroyFunc FuncFvwmStartThemeModules
+AddToFunc   FuncFvwmStartThemeModules
++ I Colorset 23 fg $[fg.cs10], bg $[bg.cs10], Transparent, NoShape
++ I Module FvwmButtons FvwmButtons-Panel
+#+ I Module FvwmPager FvwmPager-Single 0 3
++ I Module FvwmButtons FvwmButtons-Tray
++ I Module FvwmButtons FvwmButtons-Eyes
++ I Module FvwmButtons FvwmButtons-Logo
++ I Module FvwmButtons FvwmButtons-Clock
++ I Module FvwmButtons FvwmButtons-Mixer
++ I Module FvwmButtons FvwmButtons-SysMon
++ I Module FvwmButtons FvwmButtons-TaskBar
+
+DestroyFunc FuncFvwmReloadThemeModules
+AddToFunc   FuncFvwmReloadThemeModules
++ I Read $[FVWM_USERDIR]/panel
+
+DestroyFunc FuncFvwmReloadColorsModules
+AddToFunc   FuncFvwmReloadColorsModules
++ I Colorset 23 fg $[fg.cs10], bg $[bg.cs10], Transparent, NoShape
++ I Module FvwmButtons FvwmButtons-Panel
+
+DestroyFunc FuncFvwmStopThemeModules
+AddToFunc   FuncFvwmStopThemeModules
++ I KillModule FvwmButtons FvwmButtons-Panel
++ I KillModule FvwmButtons FvwmButtons-CentralPanel
++ I KillModule FvwmButtons FvwmButtons-Tray
++ I KillModule FvwmButtons FvwmButtons-Eyes
++ I KillModule FvwmButtons FvwmButtons-Logo
++ I KillModule FvwmButtons FvwmButtons-Clock
++ I KillModule FvwmButtons FvwmButtons-Mixer
++ I KillModule FvwmButtons FvwmButtons-SysMon
++ I KillModule FvwmButtons FvwmButtons-TaskBar
++ I KillModule FvwmIconMan FvwmIconMan-TaskBar
++ I KillModule FvwmPager FvwmPager-Single
++ I KillModule FvwmPager FvwmPager-Desker
++ I Exec exec killall stalonetray
++ I Exec exec killall xeyes
++ I Exec exec killall xlogo
++ I Exec exec killall wmclock
++ I Exec exec killall wmpulsemixer
++ I Exec exec killall wmsysmon
++ I FuncFvwmModulesDestroyStyle
++ I DestroyFunc FuncFvwmModulesDestroyStyle
+
+DestroyFunc FuncFvwmUnReloadColorsModules
+AddToFunc   FuncFvwmUnReloadColorsModules
++ I KillModule FvwmButtons FvwmButtons-Panel
++ I KillModule FvwmButtons FvwmButtons-CentralPanel
+
+DestroyFunc FuncFvwmUnReloadThemeModules
+AddToFunc   FuncFvwmUnReloadThemeModules
+
+# ----------------------------------------------------------------------------
+# 테마 모듈 메뉴
+# ----------------------------------------------------------------------------
+
+DestroyMenu MenuFvwmStartThemeModules
+AddToMenu   MenuFvwmStartThemeModules "CDE Modules" Title
++ "%menu/item.xpm%&Panel" FuncFvwmRestartModuleByAlias FvwmButtons FvwmButtons-Panel
+
+DestroyMenu MenuFvwmStopThemeModules
+AddToMenu   MenuFvwmStopThemeModules "CDE Modules" Title
++ "%menu/quit.xpm%Stop &Panel" FuncFvwmStopModuleByAlias FvwmButtons FvwmButtons-Panel
+
+# ----------------------------------------------------------------------------
+# 데스크톱 이름
+# ----------------------------------------------------------------------------
+
+DesktopName 0 Main
+DesktopName 1 Web & Mail
+DesktopName 2 Devel
+DesktopName 3 Games
+
+# ----------------------------------------------------------------------------
+# 모듈 스타일 (modules/styles)
+# ----------------------------------------------------------------------------
+
+Style "FvwmButton-CenterPanel" Sticky, !Title, !Handles, TitleAtBottom, \
+	BorderWidth 1, WindowListSkip, CirculateSkip
+Style "FvwmButtons-Panel" Sticky, !Title, !Handles, TitleAtBottom, \
+	BorderWidth 3, WindowListSkip, CirculateSkip, FvwmBorder, NeverFocus
+Style "FvwmPager-Single" Sticky, !Title, !Handles, \
+	WindowListSkip, CirculateSkip, BorderWidth 3, FvwmBorder
+Style "FvwmPager-Desker" Sticky, !Title, !Handles, \
+	WindowListSkip, CirculateSkip
+Style "FvwmButtons-Tray" Sticky, !Title, !Handles, \
+	WindowListSkip, CirculateSkip, BorderWidth 3, FvwmBorder, NeverFocus
+Style "FvwmButtons-Eyes" Sticky, !Title, !Handles, \
+	WindowListSkip, CirculateSkip, BorderWidth 3, FvwmBorder, NeverFocus
+Style "FvwmButtons-Logo" Sticky, !Title, !Handles, \
+	WindowListSkip, CirculateSkip, BorderWidth 3, FvwmBorder, NeverFocus
+Style "FvwmButtons-Clock" Sticky, !Title, !Handles, \
+	WindowListSkip, CirculateSkip, BorderWidth 3, FvwmBorder, NeverFocus
+Style "FvwmButtons-Mixer" Sticky, !Title, !Handles, \
+	WindowListSkip, CirculateSkip, BorderWidth 3, FvwmBorder, NeverFocus
+Style "FvwmButtons-SysMon" Sticky, !Title, !Handles, \
+	WindowListSkip, CirculateSkip, BorderWidth 3, FvwmBorder, NeverFocus
+Style "FvwmIconMan-TaskBar" Sticky, !Title, !Handles, \
+	WindowListSkip, CirculateSkip, NeverFocus
+Style "FvwmButtons-TaskBar" Sticky, !Title, !Handles, \
+	WindowListSkip, CirculateSkip, BorderWidth 1, FvwmBorder, NeverFocus
+
+DestroyFunc FuncFvwmModulesDestroyStyle
+AddToFunc   FuncFvwmModulesDestroyStyle
++ I DestroyStyle "FvwmButton-CenterPanel"
++ I DestroyStyle "FvwmButton-Panel"
++ I DestroyStyle "FvwmPager-Single"
++ I DestroyStyle "FvwmPager-Desker"
++ I DestroyStyle "FvwmButtons-Tray"
++ I DestroyStyle "FvwmButtons-Eyes"
++ I DestroyStyle "FvwmButtons-Logo"
++ I DestroyStyle "FvwmButtons-Clock"
++ I DestroyStyle "FvwmButtons-Mixer"
++ I DestroyStyle "FvwmButtons-SysMon"
++ I DestroyStyle "FvwmButtons-TaskBar"
++ I DestroyStyle "FvwmIconMan-TaskBar"
+
+# ----------------------------------------------------------------------------
+# 모듈 폰트 (modules/fonts)
+# ----------------------------------------------------------------------------
+
+FuncFvwmSetFont-ModuleTips FvwmPager-Single BalloonFont \
+	"xft:NanumMyeongjo:size=12:antialias=True"
+FuncFvwmSetFont-ModuleTips FvwmPager-Desker BalloonFont \
+	"xft:NanumMyeongjo:size=12:antialias=True"
+
+FuncFvwmSetFont-ModuleSmall FvwmPager-Single SmallFont \
+	"none"
+FuncFvwmSetFont-ModuleSmall FvwmPager-Desker SmallFont \
+	"none"
+
+# ----------------------------------------------------------------------------
+# FvwmPager 설정 (modules/FvwmPager)
+# ----------------------------------------------------------------------------
+
+DestroyModuleConfig FvwmPager-Single: *
+
+*FvwmPager-Single: Colorset * 14
+*FvwmPager-Single: HilightColorset * 15
+*FvwmPager-Single: WindowColorsets 1 2
+*FvwmPager-Single: BalloonColorset * 16
+
+*FvwmPager-Single: Geometry 242x101-0-66
+*FvwmPager-Single: Columns 2
+*FvwmPager-Single: Balloons            All
+*FvwmPager-Single: BalloonYOffset      +2
+*FvwmPager-Single: BalloonBorderWidth  1
+*FvwmPager-Single: Font none
+
+# ---------------------------------------------------------------------------
+
+DestroyModuleConfig FvwmPager-Desker: *
+
+*FvwmPager-Desker: Colorset * 14
+*FvwmPager-Desker: HilightColorset * 15
+*FvwmPager-Desker: WindowColorsets 1 2
+*FvwmPager-Desker: BalloonColorset * 16
+
+*FvwmPager-Desker: Columns 1
+*FvwmPager-Desker: Balloons            All
+*FvwmPager-Desker: BalloonYOffset      +2
+*FvwmPager-Desker: BalloonBorderWidth  1
+*FvwmPager-Desker: Font none
+
+# ----------------------------------------------------------------------------
+# 시스템 트레이 (stalonetray를 FvwmButtons로 swallow)
+# 화면 우하단 끝, CDE 패널 버튼 1개 크기(60x60), 아이콘 16x16
+# ----------------------------------------------------------------------------
+
+DestroyModuleConfig FvwmButtons-Tray: *
+
+*FvwmButtons-Tray: Colorset 8
+*FvwmButtons-Tray: Rows 1
+*FvwmButtons-Tray: Columns 1
+*FvwmButtons-Tray: BoxSize fixed
+*FvwmButtons-Tray: Geometry 60x60-0-0
+*FvwmButtons-Tray: (1x1, Frame -1, Padding 1 1, Swallow(NoHints) "stalonetray" "Exec exec stalonetray")
+
+# ----------------------------------------------------------------------------
+# xeyes (FvwmButtons로 swallow, 트레이 버튼 왼쪽, 동일한 버튼 형태)
+# ----------------------------------------------------------------------------
+
+DestroyModuleConfig FvwmButtons-Eyes: *
+
+*FvwmButtons-Eyes: Colorset 8
+*FvwmButtons-Eyes: Rows 1
+*FvwmButtons-Eyes: Columns 1
+*FvwmButtons-Eyes: BoxSize fixed
+*FvwmButtons-Eyes: Geometry 60x60-66-0
+*FvwmButtons-Eyes: (1x1, Frame -1, Padding 1 1, Swallow "xeyes" "Exec exec xeyes -geometry 60x40-3000-3000")
+
+# ----------------------------------------------------------------------------
+# xlogo (FvwmButtons로 swallow, xeyes 버튼 왼쪽, 동일한 버튼 형태)
+# ----------------------------------------------------------------------------
+
+DestroyModuleConfig FvwmButtons-Logo: *
+
+*FvwmButtons-Logo: Colorset 8
+*FvwmButtons-Logo: Rows 1
+*FvwmButtons-Logo: Columns 1
+*FvwmButtons-Logo: BoxSize fixed
+*FvwmButtons-Logo: Geometry 60x60-132-0
+*FvwmButtons-Logo: (1x1, Frame -1, Padding 1 1, Swallow(NoHints) "xlogo" "Exec exec xlogo -geometry 1x1-3000-3000 -shape")
+
+# ----------------------------------------------------------------------------
+# wmclock (FvwmButtons로 swallow, xlogo 버튼 왼쪽, 동일한 버튼 형태)
+# ----------------------------------------------------------------------------
+
+DestroyModuleConfig FvwmButtons-Clock: *
+
+*FvwmButtons-Clock: Colorset 8
+*FvwmButtons-Clock: Rows 1
+*FvwmButtons-Clock: Columns 1
+*FvwmButtons-Clock: BoxSize fixed
+*FvwmButtons-Clock: Geometry 60x60-198-0
+*FvwmButtons-Clock: (1x1, Frame -1, Padding 1 1, Swallow(NoHints) "wmclock" "Exec exec wmclock -24")
+
+# ----------------------------------------------------------------------------
+# wmpulsemixer (FvwmButtons로 swallow, wmclock 버튼 왼쪽, 동일한 버튼 형태)
+# -a 옵션: 프레임 없이 실행
+# ----------------------------------------------------------------------------
+
+DestroyModuleConfig FvwmButtons-Mixer: *
+
+*FvwmButtons-Mixer: Colorset 8
+*FvwmButtons-Mixer: Rows 1
+*FvwmButtons-Mixer: Columns 1
+*FvwmButtons-Mixer: BoxSize fixed
+*FvwmButtons-Mixer: Geometry 60x60-264-0
+*FvwmButtons-Mixer: (1x1, Frame -1, Padding 2 2, Swallow(NoHints) "wmpulsemixer" "Exec exec wmpulsemixer -a")
+
+# ----------------------------------------------------------------------------
+# wmsysmon (FvwmButtons로 swallow, wmpulsemixer 버튼 왼쪽, 동일한 버튼 형태)
+# ----------------------------------------------------------------------------
+
+DestroyModuleConfig FvwmButtons-SysMon: *
+
+*FvwmButtons-SysMon: Colorset 8
+*FvwmButtons-SysMon: Rows 1
+*FvwmButtons-SysMon: Columns 1
+*FvwmButtons-SysMon: BoxSize fixed
+*FvwmButtons-SysMon: Geometry 60x60-330-0
+*FvwmButtons-SysMon: (1x1, Frame -1, Padding 0 0, Swallow(NoHints) "wmsysmon" "Exec exec wmsysmon")
+
+# ----------------------------------------------------------------------------
+# 작업 표시줄 (FvwmIconMan — 화면 상단, 열려있는 창 목록)
+# FvwmButtons에 swallow하여 화면 전체 너비, 아이콘 표시, 3D 버튼
+# ----------------------------------------------------------------------------
+
+DestroyModuleConfig FvwmButtons-TaskBar: *
+
+*FvwmButtons-TaskBar: Colorset 9
+*FvwmButtons-TaskBar: Rows 1
+*FvwmButtons-TaskBar: Columns 1
+*FvwmButtons-TaskBar: BoxSize fixed
+PipeRead 'echo "*FvwmButtons-TaskBar: Geometry "$[vp.width]"x24+0+0"'
+*FvwmButtons-TaskBar: (1x1, Frame 0, Padding 0 0, Swallow(NoHints) "FvwmIconMan" "Module FvwmIconMan FvwmIconMan-TaskBar")
+
+DestroyModuleConfig FvwmIconMan-TaskBar: *
+
+*FvwmIconMan-TaskBar: Colorset 9
+*FvwmIconMan-TaskBar: FocusColorset 26
+*FvwmIconMan-TaskBar: PlainColorset 9
+
+*FvwmIconMan-TaskBar: ManagerGeometry 1x1+0+0
+*FvwmIconMan-TaskBar: ButtonGeometry 210x24
+*FvwmIconMan-TaskBar: MaxButtonWidthByColumns 1
+*FvwmIconMan-TaskBar: Resolution screen
+*FvwmIconMan-TaskBar: Format "%t"
+*FvwmIconMan-TaskBar: Font "Shadow=1 0 SE:xft:NanumMyeongjo:size=10:antialias=True"
+*FvwmIconMan-TaskBar: ReliefThickness 2
+*FvwmIconMan-TaskBar: PlainButton up
+*FvwmIconMan-TaskBar: FocusButton up
+*FvwmIconMan-TaskBar: SelectButton down
+*FvwmIconMan-TaskBar: FocusAndSelectButton down
+*FvwmIconMan-TaskBar: Sort id
+*FvwmIconMan-TaskBar: FollowFocus true
+*FvwmIconMan-TaskBar: DrawIcons true
+*FvwmIconMan-TaskBar: DontShow FvwmButtons-Panel, FvwmButton-CenterPanel, FvwmButtons-Tray, FvwmButtons-Eyes, FvwmButtons-Logo, FvwmButtons-Clock, FvwmButtons-Mixer, FvwmButtons-SysMon, FvwmButtons-TaskBar, FvwmPager-Single, FvwmPager-Desker, FvwmIconMan-TaskBar, FvwmBanner, xclock, wmclock, wmpulsemixer, wmsysmon, xeyes, xlogo, stalonetray
+*FvwmIconMan-TaskBar: Action Mouse 1 A sendcommand FuncFvwmDeiconifyFocusAndRaise
+*FvwmIconMan-TaskBar: Action Mouse 2 A sendcommand Iconify
+*FvwmIconMan-TaskBar: Action Mouse 3 A sendcommand Close
+*FvwmIconMan-TaskBar: FollowFocus true
+*FvwmIconMan-TaskBar: DrawIcons true
+*FvwmIconMan-TaskBar: ShowNoIcons true
+*FvwmIconMan-TaskBar: DontShow FvwmButtons-Panel, FvwmButton-CenterPanel, FvwmButtons-Tray, FvwmButtons-Eyes, FvwmButtons-Logo, FvwmButtons-Clock, FvwmButtons-Mixer, FvwmButtons-SysMon, FvwmButtons-TaskBar, FvwmPager-Single, FvwmPager-Desker, FvwmIconMan-TaskBar, FvwmBanner, xclock, wmclock, wmpulsemixer, wmsysmon, xeyes, xlogo, stalonetray
+*FvwmIconMan-TaskBar: Action Mouse 1 A sendcommand FuncFvwmDeiconifyFocusAndRaise
+*FvwmIconMan-TaskBar: Action Mouse 2 A sendcommand Iconify
+*FvwmIconMan-TaskBar: Action Mouse 3 A sendcommand Close

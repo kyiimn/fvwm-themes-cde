@@ -1,0 +1,1407 @@
+# =============================================================================
+# settings — 기본 설정
+# 원본: themes/cde/{globalfeel,fonts,globallook,buttons,cursors,functions,
+#   functions-appbind,sound,styles,windowlook,menustyle,startup}
+#   + themes/default/settings/{animation,enabled,autoraise/disabled,
+#   events-handler/enabled,iconstyles/native,sound-player/disabled,
+#   xinerama/disabled,menu-system/disabled,automenus/headlines/enabled,
+#   background/theme,banner/enabled,session-manager/xsm,stroke/disabled,
+#   wheel/disabled}
+#   + themes/cde/bindings + bindings.{switch-mouse-2-3,restrict-modifiers}.no
+# =============================================================================
+
+# ----------------------------------------------------------------------------
+# MouseXX / KeyMM 헬퍼 함수 (bindings.switch-mouse-2-3.no, restrict-modifiers.no)
+# ----------------------------------------------------------------------------
+
+DestroyFunc MouseXX
+AddToFunc   MouseXX
++ I Mouse $0 $2 $3 $4 "$5" "$6" "$7" "$8" "$9"
+
+DestroyFunc FuncFvwmButton3OnRootWindow
+AddToFunc   FuncFvwmButton3OnRootWindow
++ I Menu MenuFvwmWindowOps
+
+DestroyFunc FuncFvwmButton3OnWindow
+AddToFunc   FuncFvwmButton3OnWindow
++ I Menu MenuFvwmWindowOps
+
+DestroyFunc FuncFvwmEWMHBindingsButton3OnRootWindow
+AddToFunc   FuncFvwmEWMHBindingsButton3OnRootWindow
++ I Mouse 3 R M Menu MenuFvwmWindowOps
+
+DestroyFunc FuncFvwmNoEWMHBindingsButton3OnRootWindow
+AddToFunc   FuncFvwmNoEWMHBindingsButton3OnRootWindow
++ I Mouse 3 R A Menu MenuFvwmWindowOps
+
+DestroyFunc FuncFvwmEWMHButton2OnRootWindow
+AddToFunc   FuncFvwmEWMHButton2OnRootWindow
++ I WindowList
+
+DestroyFunc KeyMM
+AddToFunc   KeyMM
++ I Key $0 $1 $2 $4 "$5" "$6" "$7" "$8" "$9"
+
+# ----------------------------------------------------------------------------
+# Global Feel (globalfeel)
+# ----------------------------------------------------------------------------
+
+# 작업표시줄(상단 34px)과 CDE 패널(하단 83px) 영역 예약 — 창 최대화 시 가리지 않음
+EWMHBaseStruts 0 0 26 83
+
+Style * ClickToFocus, ClickToFocusPassesClick, ClickToFocusRaises, MouseFocusClickRaises
+ColormapFocus FollowsMouse
+Style * TileCascadePlacement, GrabFocus, NoPPosition
+
+Style * ResizeOpaque
+OpaqueMoveSize 5
+Emulate MWM
+HideGeometryWindow Never
+BugOpts FlickeringMoveWorkaround Off
+Style * SnapAttraction 0
+Style * SnapGrid 1 1
+XorValue 0
+
+EdgeScroll 0 0
+EdgeResistance 500
+Style * EdgeMoveDelay 500
+Style * EdgeMoveResistance 1
+EdgeThickness 1
+ClickTime 300
+MoveThreshold 3
+
+Style * DecorateTransient, DontRaiseTransient, DontLowerTransient, DontStackTransientParent, GrabFocusTransient
+Style * WindowShadeSteps 20, WindowShadeScrolls
+SetAnimation  10  -.01 0 .01 .03 .08 .18 .3 .45 .6 .75 .85 .90 .94 .97 .99 1.0
+
+Style * MwmDecor, OLDecor, NoOverride, MwmFunctions
+BugOpts ModalityIsEvil on
+BusyCursor Read on, Wait on, ModuleSynchronous on
+BugOpts MixedVisualWorkaround off
+BugOpts RaiseOverNativeWindows off
+Style * SaveUnderOff, BackingStoreOff
+ModuleTimeout 30
+
+# ----------------------------------------------------------------------------
+# Fonts (fonts)
+# ----------------------------------------------------------------------------
+
+DestroyFunc FuncFvwmSetFont-WindowTitle
+AddToFunc   FuncFvwmSetFont-WindowTitle
++ I Style "$0" Font "$1"
+
+DestroyFunc FuncFvwmSetFont-IconTitle
+AddToFunc   FuncFvwmSetFont-IconTitle
++ I Style "$0" IconFont "$1"
+
+DestroyFunc FuncFvwmSetFont-Menu
+AddToFunc   FuncFvwmSetFont-Menu
++ I MenuStyle "$0" Font "$1"
+
+DestroyFunc FuncFvwmSetFont-FvwmIdent
+AddToFunc   FuncFvwmSetFont-FvwmIdent
++ I *FvwmIdent: Font "xft:UbuntuMono Nerd Font:size=12:antialias=True"
+
+DestroyFunc FuncFvwmSetFont-ModuleWindowList
+AddToFunc   FuncFvwmSetFont-ModuleWindowList
++ I *$0: $1 "$2"
+
+DestroyFunc FuncFvwmSetFont-ModuleSelectedWindowList
+AddToFunc   FuncFvwmSetFont-ModuleSelectedWindowList
++ I *$0: $1 "$2"
+
+DestroyFunc FuncFvwmSetFont-ModuleSmallWindowList
+AddToFunc   FuncFvwmSetFont-ModuleSmallWindowList
++ I *$0: $1 "$2"
+
+DestroyFunc FuncFvwmSetFont-ModuleSmall
+AddToFunc   FuncFvwmSetFont-ModuleSmall
++ I *$0: $1 "$2"
+
+DestroyFunc FuncFvwmSetFont-ModuleTips
+AddToFunc   FuncFvwmSetFont-ModuleTips
++ I *$0: $1 "$2"
+
+DestroyFunc FuncFvwmSetFont-ModuleLabel
+AddToFunc   FuncFvwmSetFont-ModuleLabel
++ I *$0: $1 "$2"
+
+DestroyFunc FuncFvwmSetFont-ModuleSmallLabel
+AddToFunc   FuncFvwmSetFont-ModuleSmallLabel
++ I *$0: $1 "$2"
+
+DestroyFunc FuncFvwmSetFont-ModuleLargeLabel
+AddToFunc   FuncFvwmSetFont-ModuleLargeLabel
++ I *$0: $1 "$2"
+
+# ----------------------------------------------------------------------------
+# Global Look (globallook)
+# ----------------------------------------------------------------------------
+
+DefaultColorset 0
+
+DestroyModuleConfig FvwmScroll: Colorset*
+*FvwmScroll: Colorset 0
+
+Style * Colorset 1
+Style * HilightColorset 2
+Style * BorderColorset 3
+Style * HilightBorderColorset 4
+
+# CDE-style iconified window appearance
+Style * IconBackgroundColorset 10
+Style * IconTitleColorset 1
+Style * HilightIconTitleColorset 2
+Style * IconTitleRelief 2
+Style * IconBackgroundRelief 0
+Style * IconBackgroundPadding 6
+Style * !StickyStippledIconTitle
+
+MenuStyle * MenuFace, ActiveFore, HilightBack
+MenuStyle * MenuColorset 5, ActiveColorset 6, GreyedColorset 7
+
+DestroyModuleConfig FvwmIdent: *
+FuncFvwmSetFont-FvwmIdent
+*FvwmIdent: Colorset 21
+
+DestroyModuleConfig FvwmScript: DefaultColorset*
+*FvwmScript: DefaultColorset 35
+
+DestroyModuleConfig FvwmFormDefault: Colorset*
+*FvwmFormDefault: Colorset 35
+
+DestroyModuleConfig FvwmFormDefault: ItemColorset*
+*FvwmFormDefault: ItemColorset 36
+
+DestroyFunc FuncFvwmUnReloadGlobalLook
+AddToFunc   FuncFvwmUnReloadGlobalLook
++ I DestroyModuleConfig FvwmIdent: Font*
++ I MenuStyle * MenuFace, ActiveFore, HilightBack
+
+DestroyFunc FuncFvwmReloadGlobalLook
+AddToFunc   FuncFvwmReloadGlobalLook
++ I FuncFvwmSetFont-FvwmIdent
+
+# ----------------------------------------------------------------------------
+# Buttons (buttons)
+# ----------------------------------------------------------------------------
+
+FuncFvwmDecorBackground
+
+Style "*" Button 1, Button 2, Button 4
+Style "*" MWMButtons
+
+AddButtonStyle 1 Vector 3 23x58@0 77x58@0 77x42@0
+AddButtonStyle 1 Vector 3 23x58@1 23x42@1 77x42@1
+
+AddButtonStyle 2 Vector 3 21x79@0 79x79@0 79x21@0
+AddButtonStyle 2 Vector 3 21x79@1 21x21@1 79x21@1
+
+AddButtonStyle 4 Vector 3 42x58@0 58x58@0 58x42@0
+AddButtonStyle 4 Vector 3 42x58@1 42x42@1 58x42@1
+
+ButtonStyle 1 - Clear MWMDecorMenu
+ButtonStyle 2 - Clear MWMDecorMax
+ButtonStyle 4 - Clear MWMDecorMin
+
+TitleStyle Height MinHeight 24
+
+Mouse 1 	1	A	FuncFvwmWindowOpsOrAction Delete
+MouseXX 2 3	1	A       	Menu MenuFvwmWindowMove
+MouseXX 3 2	1	A	Menu MenuFvwmWindowGroupOps
+Mouse 1 	2	A	FuncFvwmMaximize
+Mouse 2 	2	A	FuncFvwmMaximizeVertically
+Mouse 3 	2	A	FuncFvwmMaximizeHorizontally
+Mouse 1 	2	S	Maximize grow grow
+Mouse 2 	2	S	Maximize    0 grow
+Mouse 3 	2	S	Maximize grow    0
+Mouse 1 	4	A	FuncFvwmIconify
+Mouse 2 	4	A	Close
+Mouse 3 	4	A	Destroy
+Mouse 0 	1	CM	FuncFvwmShowButtonInfo "Mouse 1 - Window Ops menu, or Delete on double click^nMouse 2/3 - Move menu^nMouse 3/2 - Resource Group menu"
+Mouse 0 	2	CM	FuncFvwmShowButtonInfo "Mouse 1 - Maximize:^n^tfully on click^n^tmenu on double click^nMouse 2 - Maximize vertically^nMouse 3 - Maximize horizontally^nAll with Shift - Maximize grow"
+Mouse 0 	4	CM	FuncFvwmShowButtonInfo "Mouse 1 - Iconify^nMouse 2 - Close^nMouse 3 - Destroy"
+
+DestroyFunc FuncFvwmUnReloadDecor
+AddToFunc   FuncFvwmUnReloadDecor
+
+DestroyFunc FuncFvwmReloadDecor
+AddToFunc   FuncFvwmReloadDecor
++ I FuncFvwmDecorBackground
++ I AddButtonStyle 1 3 23x58@0 77x58@0 77x42@0
++ I AddButtonStyle 1 3 23x58@1 23x42@1 77x42@1
++ I AddButtonStyle 2 3 21x79@0 79x79@0 79x21@0
++ I AddButtonStyle 2 3 21x79@1 21x21@1 79x21@1
++ I AddButtonStyle 4 3 42x58@0 58x58@0 58x42@0
++ I AddButtonStyle 4 3 42x58@1 42x42@1 58x42@1
+
+DestroyFunc FuncFvwmOverRideWindowLook
+AddToFunc   FuncFvwmOverRideWindowLook
+
+DestroyFunc FuncFvwmStartWindowButtons
+AddToFunc   FuncFvwmStartWindowButtons
+
+DestroyFunc FuncFvwmStopWindowButtons
+AddToFunc   FuncFvwmStopWindowButtons
++ I FuncFvwmRemoveAllButtons
++ I Mouse 1 	1	A	-
++ I Mouse 2	1	A	-
++ I Mouse 3	1	A       	-
++ I Mouse 1 	2	A	-
++ I Mouse 2	2	A	-
++ I Mouse 3	2	A       	-
++ I Mouse 1 	2	S	-
++ I Mouse 2	2	S	-
++ I Mouse 3	2	S       	-
++ I Mouse 1 	4	A	-
++ I Mouse 2	4	A	-
++ I Mouse 3	4	A       	-
++ I Mouse 0 	1	CM	-
++ I Mouse 0 	2	CM	-
++ I Mouse 0 	4	CM	-
+
+DestroyFunc FuncFvwmRemoveAllButtons
+AddToFunc   FuncFvwmRemoveAllButtons
++ I Style "*" NoButton 1, NoButton 3, NoButton 5, NoButton 7, NoButton 9
++ I Style "*" NoButton 2, NoButton 4, NoButton 6, NoButton 8, NoButton 0
++ I TitleStyle Height 5
+
+# ----------------------------------------------------------------------------
+# Cursors (cursors)
+# ----------------------------------------------------------------------------
+
+CursorStyle ROOT         left_ptr		black	white
+CursorStyle POSITION     top_left_corner	black	white
+CursorStyle TITLE        top_left_arrow		black	white
+CursorStyle DEFAULT      top_left_arrow		black	white
+CursorStyle SYS          hand2			black	white
+CursorStyle MOVE         fleur			black	white
+CursorStyle RESIZE       sizing			black	white
+CursorStyle WAIT         watch			black	white
+CursorStyle MENU         top_left_arrow		black	white
+CursorStyle SELECT       crosshair		black	white
+CursorStyle DESTROY      pirate			black	white
+CursorStyle TOP          top_side		black	white
+CursorStyle RIGHT        right_side		black	white
+CursorStyle BOTTOM       bottom_side		black	white
+CursorStyle LEFT         left_side		black	white
+CursorStyle TOP_LEFT     top_left_corner	black	white
+CursorStyle TOP_RIGHT    top_right_corner	black	white
+CursorStyle BOTTOM_LEFT  bottom_left_corner	black	white
+CursorStyle BOTTOM_RIGHT bottom_right_corner	black	white
+CursorStyle TOP_EDGE     top_side		black	white
+CursorStyle RIGHT_EDGE   right_side		black	white
+CursorStyle BOTTOM_EDGE  bottom_side		black	white
+CursorStyle LEFT_EDGE    left_side		black	white
+CursorStyle STROKE       plus			black	white
+
+# ----------------------------------------------------------------------------
+# Functions (functions)
+# ----------------------------------------------------------------------------
+
+DestroyFunc WindowListFunc
+AddToFunc   WindowListFunc
++ I Iconify false
++ I FlipFocus
++ I Raise
++ I WarpToWindow 10p 10p
+
+DestroyFunc FuncFvwmSelectWindow
+AddToFunc   FuncFvwmSelectWindow
++ I Focus
++ I Raise
++ I WarpToWindow 50 50
+
+DestroyFunc FuncFvwmDeiconifyFocusAndRaise
+AddToFunc   FuncFvwmDeiconifyFocusAndRaise
++ I Iconify off
++ I Focus
++ I Raise
+
+DestroyFunc FuncFvwmIconifyOrFocusAndRaise
+AddToFunc   FuncFvwmIconifyOrFocusAndRaise
++ I ThisWindow (Iconic) Iconify off
++ I TestRc (NoMatch) ThisWindow (Raised) Iconify on
++ I ThisWindow (!Iconic) Focus
++ I ThisWindow (!Iconic) Raise
+
+DestroyFunc FuncFvwmDeiconifyFocusAndWarp
+AddToFunc   FuncFvwmDeiconifyFocusAndWarp
++ I Iconify off
++ I Focus
++ I WarpToWindow 10p 10p
+
+DestroyFunc FuncFvwmRestore
+AddToFunc   FuncFvwmRestore
++ I ThisWindow (!Iconic !Shaded Maximized) Maximize    false
++ I ThisWindow (!Iconic  Shaded          ) WindowShade false
++ I ThisWindow ( Iconic                  ) Iconify     false
+
+DestroyFunc FuncFvwmDelete
+AddToFunc   FuncFvwmDelete
++ I Delete
+
+DestroyFunc FuncFvwmDeleteOrDestroy
+AddToFunc   FuncFvwmDeleteOrDestroy
++ H Nop
++ M Nop
++ C Delete
++ D Destroy
+
+DestroyFunc FuncFvwmMaximize
+AddToFunc   FuncFvwmMaximize
++ M Nop
++ H Nop
++ C Maximize
++ D Menu MenuFvwmWindowMaximize
+
+DestroyFunc FuncFvwmMaximizeVertically
+AddToFunc   FuncFvwmMaximizeVertically
++ H Maximize 0 100
++ M Maximize 0 100
++ C Maximize 0 100
+
+DestroyFunc FuncFvwmMaximizeHorizontally
+AddToFunc   FuncFvwmMaximizeHorizontally
++ H Maximize 100 0
++ M Maximize 100 0
++ C Maximize 100 0
+
+DestroyFunc FuncFvwmSimpleMaximize
+AddToFunc   FuncFvwmSimpleMaximize
++ I Maximize $0
+
+DestroyFunc FuncFvwmSimpleMaximizeVertically
+AddToFunc   FuncFvwmSimpleMaximizeVertically
++ I Maximize $0 0 100
+
+DestroyFunc FuncFvwmSimpleMaximizeHorizontally
+AddToFunc   FuncFvwmSimpleMaximizeHorizontally
++ I Maximize $0 100 0
+
+DestroyFunc FuncFvwmSimpleMaximizePartially
+AddToFunc   FuncFvwmSimpleMaximizePartially
++ I Maximize $0 0 95
+
+DestroyFunc FuncFvwmIconifySameResource
+AddToFunc   FuncFvwmIconifySameResource
++ I All ($r) Iconify $0
+
+DestroyFunc FuncFvwmIconify
+AddToFunc   FuncFvwmIconify
++ C Iconify
+
+DestroyFunc FuncFvwmConsole
+AddToFunc   FuncFvwmConsole
++ I Module FvwmConsole -fg $[fg.cs22] -bg $[bg.cs22] $*
+
+DestroyFunc FuncFvwmShowMessage
+AddToFunc   FuncFvwmShowMessage
++ I Test (x xmessage) Exec echo "$1" | \
+	perl -pe 's/\^n/\n/g; s/\^t/\t/g; s/\^d/\$/g; s/\^\^/^/g' - | \
+	xmessage -g 480x124 -nearmouse -title "$0" -file - \
+	-xrm "*form*foreground:$[fg.cs35]" -xrm "*form*background:$[bg.cs35]" \
+	-xrm "*form*message*foreground:$[fg.cs36]" -xrm "*form*message*background:$[bg.cs36]"
++ I TestRc (!Match) FvwmPerl -e \
+	'$_ = qq{$1}; s/\^n/\n/g; s/\^t/\t/g; s/\^d/\044/g; s/\^\^/^/g; showMessage($_, $0, 1)'
+
+DestroyFunc FuncFvwmShowButtonInfo
+AddToFunc   FuncFvwmShowButtonInfo
++ I FuncFvwmShowMessage "Button Info" "$0"
+
+DestroyFunc FuncFvwmWithGtk
+AddToFunc   FuncFvwmWithGtk
++ I PipeRead `fvwm-config --supports-gtk && echo '$*' || \
+	echo 'FuncFvwmShowMessage "FVWM Error" "There is no GTK support in your FVWM.^nThe requested command is not executed."'`
+
+DestroyFunc FuncFvwmConfirm
+AddToFunc   FuncFvwmConfirm
++ I FvwmScript FvwmScript-Confirm --line2 `$0` --command `$1` \
+	`$2` `$3` `$4` `$5` `$6` `$7` `$8` `$9`
+
+DestroyFunc FuncFvwmShowColorset
+AddToFunc   FuncFvwmShowColorset
++ I FvwmPerl -e 'cmd("FuncFvwmShowMessage `Colorset $0 Information` `" . $module->track("Colorsets")->dump($0) . "`")'
+
+DestroyFunc FuncFvwmShowAllColorsets
+AddToFunc   FuncFvwmShowAllColorsets
++ I FvwmButtons X $[FT_DATADIR]/FvwmButtons-Colorsets
+
+# FuncFvwmNoColourTable, FuncFvwmShowColourTable — colors 파일에서 정의됨
+
+# ----------------------------------------------------------------------------
+# Application Bindings (functions-appbind)
+# ----------------------------------------------------------------------------
+
+DestroyFunc FuncFvwmViewManPage
+AddToFunc   FuncFvwmViewManPage
++ I Exec exec xterm -fg $[fg.cs33] -bg $[bg.cs33] -g 80x40 -fn 7x14 -fb 7x14bold -n "Manual Page - $0" -T "Manual Page - $0" -e man "$0"
+
+DestroyFunc FuncFvwmViewFile
+AddToFunc   FuncFvwmViewFile
++ I Exec exec xterm -fg $[fg.cs33] -bg $[bg.cs33] -g 80x24 -fn 7x14 -fb 7x14bold -n "File Viewer - $0" -T "File Viewer - $0" -e less -e "$0"
+
+DestroyFunc FuncFvwmEditFile
+AddToFunc   FuncFvwmEditFile
++ I Exec exec emacs "$0"
+
+DestroyFunc FuncFvwmViewFileTail
+AddToFunc   FuncFvwmViewFileTail
++ I Exec exec xterm -fg $[fg.cs33] -bg $[bg.cs33] -g 80x40 -fn 7x14 -fb 7x14bold -n "Tail File - $0" -T "Tail File - $0" -e less +F -f "$1"
+
+DestroyFunc FuncFvwmOpenURL
+AddToFunc   FuncFvwmOpenURL
++ I Exec netscape -remote 'openURL($0, new-window)' 2>/dev/null || netscape '$0'
+
+DestroyFunc FuncFvwmRunInXterm
+AddToFunc   FuncFvwmRunInXterm
++ I exec xterm -fg $[fg.cs34] -bg $[bg.cs34] -g 80x40 -fn 7x14 -fb 7x14bold +sb -ut -T "$0" -n "$0" -e $1
+
+DestroyFunc FuncFvwmMenuDirectory
+AddToFunc   FuncFvwmMenuDirectory
++ I PipeRead 'fvwm-menu-directory -d "$0" --exec-file "^emacs" --check-subdir --links --wm-icons'
+
+DestroyMenu MenuFvwmBrowser
+AddToMenu   MenuFvwmBrowser
++ DynamicPopupAction Piperead 'fvwm-menu-directory -r -na MenuFvwmBrowser -d $HOME -s --exec-file "^emacs" --xte="xterm -e" --wm-icons --check-subdir'
+
+DestroyMenu MenuFvwmBrowserCached
+AddToMenu   MenuFvwmBrowserCached
++ DynamicPopupAction Piperead 'fvwm-menu-directory -all -r -na MenuFvwmBrowserCached -d $HOME -s --exec-file "^emacs" --xte="xterm -e" --wm-icons --check-subdir'
+
+DestroyFunc FuncFvwmFileManager
+AddToFunc   FuncFvwmFileManager
++ I Exec exec xfile
+
+DestroyFunc FuncFvwm2FileManager
+AddToFunc   FuncFvwm2FileManager
++ I Exec exec xfile
+
+DestroyFunc FuncFvwm3FileManager
+AddToFunc   FuncFvwm3FileManager
++ I Exec exec xfile
+
+DestroyFunc FuncFvwmTerminal
+AddToFunc   FuncFvwmTerminal
++ I Exec exec kitty
+
+DestroyFunc FuncFvwm2Terminal
+AddToFunc   FuncFvwm2Terminal
++ I Exec exec kitty -e su -l
+
+DestroyFunc FuncFvwm3Terminal
+AddToFunc   FuncFvwm3Terminal
++ I Exec exec kitty
+
+DestroyFunc FuncFvwmEditor
+AddToFunc   FuncFvwmEditor
++ I Exec exec emacs
+
+DestroyFunc FuncFvwm2Editor
+AddToFunc   FuncFvwm2Editor
++ I Exec exec gvim
+
+DestroyFunc FuncFvwm3Editor
+AddToFunc   FuncFvwm3Editor
++ I Exec exec xemacs
+
+DestroyFunc FuncFvwmDocView
+AddToFunc   FuncFvwmDocView
++ I Exec exec ghostview
+
+DestroyFunc FuncFvwm2DocView
+AddToFunc   FuncFvwm2DocView
++ I Exec exec xpdf
+
+DestroyFunc FuncFvwm3DocView
+AddToFunc   FuncFvwm3DocView
++ I Exec exec xdvi
+
+DestroyFunc FuncFvwmImageView
+AddToFunc   FuncFvwmImageView
++ I Exec exec xv
+
+DestroyFunc FuncFvwm2ImageView
+AddToFunc   FuncFvwm2ImageView
++ I Exec exec gqview
+
+DestroyFunc FuncFvwm3ImageView
+AddToFunc   FuncFvwm3ImageView
++ I Exec exec ee
+
+DestroyFunc FuncFvwmImageEdit
+AddToFunc   FuncFvwmImageEdit
++ I Exec exec gimp
+
+DestroyFunc FuncFvwm2ImageEdit
+AddToFunc   FuncFvwm2ImageEdit
++ I Exec exec xpaint
+
+DestroyFunc FuncFvwm3ImageEdit
+AddToFunc   FuncFvwm3ImageEdit
++ I Exec exec xfig
+
+DestroyFunc FuncFvwmProcess
+AddToFunc   FuncFvwmProcess
++ I FuncFvwmRunInXterm "Top" "top"
+
+DestroyFunc FuncFvwm2Process
+AddToFunc   FuncFvwm2Process
++ I Exec exec gpm
+
+DestroyFunc FuncFvwm3Process
+AddToFunc   FuncFvwm3Process
++ I Exec exec kpm
+
+DestroyFunc FuncFvwmMail
+AddToFunc   FuncFvwmMail
++ I  FuncFvwmRunInXterm "Mail" "mail"
+
+DestroyFunc FuncFvwm2Mail
+AddToFunc   FuncFvwm2Mail
++ I FuncFvwmRunInXterm "Mail" "mutt"
+
+DestroyFunc FuncFvwm3Mail
+AddToFunc   FuncFvwm3Mail
++ I Exec exec kmail
+
+DestroyFunc FuncFvwmHelp
+AddToFunc   FuncFvwmHelp
++ I Exec exec xman
+
+DestroyFunc FuncFvwm2Help
+AddToFunc   FuncFvwm2Help
++ I Exec exec gnome-help-browser
+
+DestroyFunc FuncFvwm3Help
+AddToFunc   FuncFvwm3Help
++ I Exec exec kdehelp
+
+DestroyFunc FuncFvwmCalculator
+AddToFunc   FuncFvwmCalculator
++ I Exec exec xcalc
+
+DestroyFunc FuncFvwm2Calculator
+AddToFunc   FuncFvwm2Calculator
++ I Exec exec gcalc
+
+DestroyFunc FuncFvwm3Calculator
+AddToFunc   FuncFvwm3Calculator
++ I Exec exec kcalc
+
+DestroyFunc FuncFvwmWWW
+AddToFunc   FuncFvwmWWW
++ I Exec exec google-chrome-canary
+
+DestroyFunc FuncFvwm2WWW
+AddToFunc   FuncFvwm2WWW
++ I Exec exec gppp
+
+DestroyFunc FuncFvwm3WWW
+AddToFunc   FuncFvwm3WWW
++ I Exec exec kppp
+
+DestroyFunc FuncFvwmIrc
+AddToFunc   FuncFvwmIrc
++ I FuncFvwmRunInXterm irc irc
+
+# --- CDE WmLock / WmRestart functions ---
+
+DestroyFunc FuncFvwmWmLock
+AddToFunc   FuncFvwmWmLock
++ I Exec exec xlock -nice 19 -mode blank
+
+DestroyFunc FuncFvwm2WmLock
+AddToFunc   FuncFvwm2WmLock
++ I Exec exec xlock -nice 19 -mode random
+
+DestroyFunc FuncFvwm3WmLock
+AddToFunc   FuncFvwm3WmLock
++ I Exec exec xscreensaver-command -lock
+
+DestroyFunc FuncFvwmWmRestart
+AddToFunc   FuncFvwmWmRestart
++ I Restart
+
+DestroyFunc FuncFvwm2WmRestart
+AddToFunc   FuncFvwm2WmRestart
++ I Restart fvwm -s
+
+DestroyFunc FuncFvwm3WmRestart
+AddToFunc   FuncFvwm3WmRestart
++ I Exec exec killall -USR1 fvwm
+
+# ----------------------------------------------------------------------------
+# Sound (sound) + sound-player/disabled
+# ----------------------------------------------------------------------------
+
+DestroyModuleConfig FvwmEvent-Sound: *
+
+*FvwmEvent-Sound: StartDelay 4
+*FvwmEvent-Sound: Delay 1
+
+*FvwmEvent-Sound: add_window       $[FVWM_USERDIR]/sounds/add_window.au
+*FvwmEvent-Sound: destroy_window   $[FVWM_USERDIR]/sounds/destroy_window.au
+*FvwmEvent-Sound: iconify          $[FVWM_USERDIR]/sounds/iconify.au
+*FvwmEvent-Sound: deiconify        $[FVWM_USERDIR]/sounds/deiconify.au
+*FvwmEvent-Sound: windowshade      $[FVWM_USERDIR]/sounds/windowshade.au
+*FvwmEvent-Sound: dewindowshade    $[FVWM_USERDIR]/sounds/dewindowshade.au
+*FvwmEvent-Sound: new_page         $[FVWM_USERDIR]/sounds/new_page.au
+*FvwmEvent-Sound: new_desk         $[FVWM_USERDIR]/sounds/new_desk.au
+
+DestroyFunc FuncFvwmStartFvwmEvent-Sound
+AddToFunc   FuncFvwmStartFvwmEvent-Sound
+
+DestroyFunc FuncFvwmStopFvwmEvent-Sound
+AddToFunc   FuncFvwmStopFvwmEvent-Sound
+
+DestroyFunc FuncFvwmAddToMenusStartSoundEffect
+AddToFunc   FuncFvwmAddToMenusStartSoundEffect
+
+DestroyFunc FuncFvwmAddToMenusStopSoundEffect
+AddToFunc   FuncFvwmAddToMenusStopSoundEffect
+
+# ----------------------------------------------------------------------------
+# Bindings (bindings)
+# ----------------------------------------------------------------------------
+
+DestroyFunc FuncFvwmMoveOrRaiseOrShade
+AddToFunc   FuncFvwmMoveOrRaiseOrShade
++ H	Move
++ M	Move
++ C	Raise
++ D	WindowShade
+
+DestroyFunc FuncFvwmResizeOrRaiseOrShade
+AddToFunc   FuncFvwmResizeOrRaiseOrShade
++ H	Resize	0
++ M	Resize	0
++ C	Raise
++ D	WindowShade
+
+DestroyFunc FuncFvwmMoveOrRaiseLower
+AddToFunc   FuncFvwmMoveOrRaiseLower
++ H	Move
++ M	Move
++ C	RaiseLower
+
+DestroyFunc FuncFvwmMoveOrIconify
+AddToFunc   FuncFvwmMoveOrIconify
++ M	Move
++ D	Iconify
+
+DestroyFunc FuncFvwmMaximizeFullScreen
+AddToFunc   FuncFvwmMaximizeFullScreen
++ I ThisWindow (Maximized) WindowStyle Title, Borders
++ I TestRc (!Match) WindowStyle !Title, !Borders
++ I TestRc (!Match) Raise
++ I TestRc (!Match) UpdateStyles
++ I Maximize ewmhiwa
+
+DestroyFunc FuncFvwmWindowOpsOrAction
+AddToFunc   FuncFvwmWindowOpsOrAction
++ I Menu MenuFvwmWindowOps2 $*
+
+DestroyFunc FuncFvwmSetTitleBindings
+AddToFunc   FuncFvwmSetTitleBindings
++ I Mouse 1 	$0	A	FuncFvwmMoveOrRaiseOrShade
++ I Mouse 1 	$0	C	FuncFvwmMoveOrRaiseLower
++ I MouseXX 2 3	$0	A	FuncFvwmMoveOrRaiseLower
++ I MouseXX 3 2	$0	A	Menu MenuFvwmWindowOps2
++ I MouseXX 3 2	$0	M	Menu MenuFvwmWindowOps
+
+DestroyFunc FuncFvwmUnsetTitleBindings
+AddToFunc   FuncFvwmUnsetTitleBindings
++ I Mouse 1 	$0	A	-
++ I Mouse 1 	$0	C	-
++ I MouseXX 2 3	$0	A	-
++ I MouseXX 3 2	$0	A	-
++ I MouseXX 3 2	$0	M	-
+
+# keyboard/mouse bindings
+Key Left	A	CM	GotoPage -1p +0p
+Key Right	A	CM	GotoPage +1p +0p
+Key Up  	A	CM	GotoPage +0p -1p
+Key Down 	A	CM	GotoPage +0p +1p
+
+Key Left	A	SCM	Scroll -10  +0
+Key Right	A	SCM	Scroll +10  +0
+Key Up  	A	SCM	Scroll  +0 -10
+Key Down 	A	SCM	Scroll  +0 +10
+
+Key Left	A	SM	CursorMove -1 +0
+Key Right	A	SM	CursorMove +1 +0
+Key Up  	A	SM	CursorMove +0 -1
+Key Down 	A	SM	CursorMove +0 +1
+
+Key KP_1	A	C	Direction SouthWest FuncFvwmSelectWindow
+Key KP_2	A	C	Direction South     FuncFvwmSelectWindow
+Key KP_3	A	C	Direction SouthEast FuncFvwmSelectWindow
+Key KP_4	A	C	Direction West      FuncFvwmSelectWindow
+Key KP_5	A	C	Direction Center    FuncFvwmSelectWindow
+Key KP_6	A	C	Direction East      FuncFvwmSelectWindow
+Key KP_7	A	C	Direction NorthWest FuncFvwmSelectWindow
+Key KP_8	A	C	Direction North     FuncFvwmSelectWindow
+Key KP_9	A	C	Direction NorthEast FuncFvwmSelectWindow
+
+Key KP_1	A	CM	GotoPage 0 2
+Key KP_2	A	CM	GotoPage 1 2
+Key KP_3	A	CM	GotoPage 2 2
+Key KP_4	A	CM	GotoPage 0 1
+Key KP_5	A	CM	GotoPage 1 1
+Key KP_6	A	CM	GotoPage 2 1
+Key KP_7	A	CM	GotoPage 0 0
+Key KP_8	A	CM	GotoPage 1 0
+Key KP_9	A	CM	GotoPage 2 0
+Key KP_0	A	CM	GotoPage prev
+
+Key 1   	A	SCM	GotoPage 0 2
+Key 2   	A	SCM	GotoPage 1 2
+Key 3   	A	SCM	GotoPage 2 2
+Key 4   	A	SCM	GotoPage 0 1
+Key 5   	A	SCM	GotoPage 1 1
+Key 6   	A	SCM	GotoPage 2 1
+Key 7   	A	SCM	GotoPage 0 0
+Key 8   	A	SCM	GotoPage 1 0
+Key 9   	A	SCM	GotoPage 2 0
+Key 0   	A	SCM	GotoPage prev
+
+Key KP_1	A	SC	MoveToPage 0 2
+Key KP_2	A	SC	MoveToPage 1 2
+Key KP_3	A	SC	MoveToPage 2 2
+Key KP_4	A	SC	MoveToPage 0 1
+Key KP_5	A	SC	MoveToPage 1 1
+Key KP_6	A	SC	MoveToPage 2 1
+Key KP_7	A	SC	MoveToPage 0 0
+Key KP_8	A	SC	MoveToPage 1 0
+Key KP_9	A	SC	MoveToPage 2 0
+Key KP_0	A	SC	MoveToPage prev
+
+Key KP_1	A	SM	Move w-1 w+1
+Key KP_2	A	SM	Move w   w+1
+Key KP_3	A	SM	Move w+1 w+1
+Key KP_4	A	SM	Move w-1 w
+Key KP_5	A	SM	Move w   w
+Key KP_6	A	SM	Move w+1 w
+Key KP_7	A	SM	Move w-1 w-1
+Key KP_8	A	SM	Move w   w-1
+Key KP_9	A	SM	Move w+1 w-1
+
+Key 1   	A	CM	GotoDesk 0 0
+Key 2   	A	CM	GotoDesk 0 1
+Key 3   	A	CM	GotoDesk 0 2
+Key 4   	A	CM	GotoDesk 0 3
+Key 0   	A	CM	GotoDeskAndPage prev
+
+Key 1   	A	SC	MoveToDesk 0 0
+Key 2   	A	SC	MoveToDesk 0 1
+Key 3   	A	SC	MoveToDesk 0 2
+Key 4   	A	SC	MoveToDesk 0 3
+Key 0   	A	SC	MoveToDesk prev
+
+Key 1   	A	4	GotoDesk 0 0
+Key 2   	A	4	GotoDesk 0 1
+Key 3   	A	4	GotoDesk 0 2
+Key 4   	A	4	GotoDesk 0 3
+
+KeyMM F1  	A	M SM	Menu MenuFvwmRoot
+KeyMM F2  	A	M SM	WindowList SelectOnRelease
+KeyMM F3  	A	M SM	Menu MenuFvwmWindowOps
+KeyMM F4  	A	M SM	Close
+Key Q     	A	4	Close
+Key Return	A	4	Exec exec kitty
+Key C     	A	4	Exec exec antigravity-ide
+Key E     	A	4	Exec exec xfile
+Key I     	A	4	Exec exec google-chrome-canary
+KeyMM F5  	A	M SM	RaiseLower
+KeyMM F6  	A	M SM	FuncFvwmRestore
+KeyMM F7  	A	M SM	Move
+KeyMM F8  	A	M SM	Resize
+KeyMM F9  	A	M SM	Iconify
+KeyMM F10 	A	M SM	Pick FuncFvwmSimpleMaximize
+KeyMM F11 	A	M SM	Module FvwmIdent
+KeyMM F12 	A	M SM	Exec exec xterm -e nvim
+KeyMM Space	A	M SM	WindowList FuncFvwmSelectWindow
+
+MouseXX 3 2	R	A	Menu MenuFvwmWindowOps
+MouseXX 3 2	D	M	Menu MenuFvwmWindowOps
+MouseXX 3 2	WI	M	Menu MenuFvwmWindowOps
+Mouse 1	R	A	Menu MenuFvwmRoot
+Mouse 1	W	M	Menu MenuFvwmWindowOps
+Mouse 3	R	A	Menu MenuFvwmWindowOps
+
+# 아이콘 더블클릭 = deiconify, 클릭 = focus
+Mouse 1	I	A	FuncFvwmIconifyOrFocusAndRaise
+Mouse 2	I	A	FuncFvwmDeiconifyFocusAndRaise
+
+# Super + 좌클릭 = 이동, Super + 우클릭 = 크기변경
+Mouse 1	W	4	Move
+Mouse 3	W	4	Resize
+
+DestroyFunc FuncFvwmStartBindings
+AddToFunc   FuncFvwmStartBindings
+
+DestroyFunc FuncFvwmStopBindings
+AddToFunc   FuncFvwmStopBindings
++ I Key Left	A	CM	-
++ I Key Right	A	CM	-
++ I Key Up  	A	CM	-
++ I Key Down 	A	CM	-
++ I Key Left	A	SCM	-
++ I Key Right	A	SCM	-
++ I Key Up  	A	SCM	-
++ I Key Down 	A	SCM	-
++ I Key Left	A	SM	-
++ I Key Right	A	SM	-
++ I Key Up  	A	SM	-
++ I Key Down 	A	SM	-
++ I Key KP_1	A	C	-
++ I Key KP_2	A	C	-
++ I Key KP_3	A	C	-
++ I Key KP_4	A	C	-
++ I Key KP_5	A	C	-
++ I Key KP_6	A	C	-
++ I Key KP_7	A	C	-
++ I Key KP_8	A	C	-
++ I Key KP_9	A	C	-
++ I Key KP_1	A	CM	-
++ I Key KP_2	A	CM	-
++ I Key KP_3	A	CM	-
++ I Key KP_4	A	CM	-
++ I Key KP_5	A	CM	-
++ I Key KP_6	A	CM	-
++ I Key KP_7	A	CM	-
++ I Key KP_8	A	CM	-
++ I Key KP_9	A	CM	-
++ I Key KP_0	A	CM	-
++ I Key 1   	A	SCM	-
++ I Key 2   	A	SCM	-
++ I Key 3   	A	SCM	-
++ I Key 4   	A	SCM	-
++ I Key 5   	A	SCM	-
++ I Key 6   	A	SCM	-
++ I Key 7   	A	SCM	-
++ I Key 8   	A	SCM	-
++ I Key 9   	A	SCM	-
++ I Key 0   	A	SCM	-
++ I Key KP_1	A	SC	-
++ I Key KP_2	A	SC	-
++ I Key KP_3	A	SC	-
++ I Key KP_4	A	SC	-
++ I Key KP_5	A	SC	-
++ I Key KP_6	A	SC	-
++ I Key KP_7	A	SC	-
++ I Key KP_8	A	SC	-
++ I Key KP_9	A	SC	-
++ I Key KP_0	A	SC	-
++ I Key KP_1	A	SM	-
++ I Key KP_2	A	SM	-
++ I Key KP_3	A	SM	-
++ I Key KP_4	A	SM	-
++ I Key KP_5	A	SM	-
++ I Key KP_6	A	SM	-
++ I Key KP_7	A	SM	-
++ I Key KP_8	A	SM	-
++ I Key KP_9	A	SM	-
++ I Key 1   	A	CM	-
++ I Key 2   	A	CM	-
++ I Key 3   	A	CM	-
++ I Key 4   	A	CM	-
++ I Key 0   	A	CM	-
++ I Key 1   	A	SC	-
++ I Key 2   	A	SC	-
++ I Key 3   	A	SC	-
++ I Key 4   	A	SC	-
++ I Key 0   	A	SC	-
++ I Key 1   	A	4	-
++ I Key 2   	A	4	-
++ I Key 3   	A	4	-
++ I Key 4   	A	4	-
++ I KeyMM F1  	A	M SM	-
++ I KeyMM F2  	A	M SM	-
++ I KeyMM F3  	A	M SM	-
++ I KeyMM F4  	A	M SM	-
++ I Key Q     	A	4	-
++ I Key Return	A	4	-
++ I Key C     	A	4	-
++ I Key E     	A	4	-
++ I Key I     	A	4	-
++ I KeyMM F5  	A	M SM	-
++ I KeyMM F6  	A	M SM	-
++ I KeyMM F7  	A	M SM	-
++ I KeyMM F8  	A	M SM	-
++ I KeyMM F9  	A	M SM	-
++ I KeyMM F10 	A	M SM	-
++ I KeyMM F11 	A	M SM	-
++ I KeyMM F12 	A	M SM	-
++ I KeyMM Space	A	M SM	-
++ I MouseXX 3 2	R	A	-
++ I MouseXX 3 2	D	M	-
++ I MouseXX 3 2	WI	M	-
++ I Mouse 1	R	A	-
++ I Mouse 1	W	M	-
++ I Mouse 3	R	A	-
++ I Mouse 1	I	A	-
++ I Mouse 2	I	A	-
++ I Mouse 1	W	4	-
++ I Mouse 3	W	4	-
+
+# ----------------------------------------------------------------------------
+# Styles (styles)
+# ----------------------------------------------------------------------------
+
+Style "Netscape"	NoPPosition
+Style "FreeAmp*"	UsePPosition
+
+Style "Fvwm*"		Sticky, Title, Handles, WindowListHit, CirculateSkip
+Style "FvwmBanner"	NoTitle, StaysOnTop, WindowListSkip, NeverFocus
+Style "FvwmPager"	NoTitle, NoHandles, WindowListSkip
+Style "FvwmButtons"	NoTitle, NoHandles, WindowListSkip
+Style "FvwmIdent"	NoTitle, NoHandles, WindowListSkip
+Style "FvwmTaskBar"	NoTitle, NoHandles, WindowListSkip
+Style "FvwmIconMan-TaskBar" Sticky, !Title, !Handles, WindowListSkip, CirculateSkip, BorderWidth 3, FvwmBorder, NeverFocus
+Style "FvwmConsole"	CirculateHit, GrabFocus
+Style "FvwmForm"	CirculateHit
+Style "FvwmScript"	Slippery, CirculateHit
+Style "FvwmScript-IconBrowser"	StaysOnTop, NoHandles
+Style "FvwmScript-Browser"	StaysOnTop, NoHandles
+Style "FvwmApplet*"	CascadePlacement
+Style FvwmButtons-ColourTable HandleWidth 2, Title, TitleAtTop
+
+Style "XNoteMessage"    NoTitle, Sticky, StaysOnTop, UsePPosition, \
+	BorderWidth 0, NoHandles, WindowListSkip
+Style "xclock"		Sticky, WindowListSkip, CirculateSkip
+Style "panel"		NeverFocus, Sticky, NoTitle, WindowListSkip, \
+	CirculateSkip, UsePPosition
+Style "desktop_icon"	CirculateSkip, Sticky, NoTitle, WindowListSkip, \
+	NeverFocus, UsePPosition
+Style "gmc-desktop-icon" CirculateSkip, Sticky, NoTitle, WindowListSkip, \
+	NeverFocus, UsePPosition
+Style "XSm"		Sticky
+Style "xsm"		NeverFocus, NoTitle, WindowListSkip, CirculateSkip
+Style "xmessage"        UsePPosition
+
+Style XEmacs Slippery, Title, Handles, WindowListHit, CirculateHit
+
+# MiniIcon for common apps (FvwmIconMan DrawIcons)
+Style "xterm"      MiniIcon menu/terminal.xpm
+Style "XTerm"      MiniIcon menu/terminal.xpm
+Style "kitty"      MiniIcon menu/terminal.xpm
+Style "urxvt"      MiniIcon menu/terminal.xpm
+Style "firefox"    MiniIcon menu/www.xpm
+Style "Google"     MiniIcon menu/www.xpm
+Style "chromium"   MiniIcon menu/www.xpm
+Style "discord"    MiniIcon menu/chat.xpm
+Style "telegram"  MiniIcon menu/chat.xpm
+Style "slack"      MiniIcon menu/chat.xpm
+Style "thunar"     MiniIcon menu/file-manager.xpm
+Style "xfile"      MiniIcon menu/file-manager.xpm
+Style "emacs"      MiniIcon menu/editor.xpm
+Style "gvim"       MiniIcon menu/editor.xpm
+Style "nvim"       MiniIcon menu/editor.xpm
+Style "dbeaver"    MiniIcon menu/viewer.xpm
+Style "gimp"       MiniIcon menu/image-processor.xpm
+Style "mpv"        MiniIcon menu/multimedia.xpm
+Style "vlc"        MiniIcon menu/multimedia.xpm
+Style "libreoffice" MiniIcon menu/word-processor.xpm
+Style "pcem"       MiniIcon menu/game.xpm
+Style "steam"      MiniIcon menu/game.xpm
+Style "lutris"     MiniIcon menu/game.xpm
+Style "antigravity-ide" MiniIcon menu/development.xpm
+Style "QtCreator"  MiniIcon menu/development.xpm
+Style "code"       MiniIcon menu/development.xpm
+
+# ----------------------------------------------------------------------------
+# Window Look (windowlook)
+# ----------------------------------------------------------------------------
+
+FuncFvwmSetFont-WindowTitle * "xft:NanumMyeongjo:size=10:antialias=True"
+FuncFvwmSetFont-IconTitle   * "xft:NanumMyeongjo:size=10:antialias=True"
+
+Style "*"	BorderWidth 5, HandleWidth 6
+Style "*"	MWMBorder, DepressableBorder
+
+BorderStyle	Simple
+
+TitleStyle	Centered
+TitleStyle	-- Raised
+
+ButtonStyle	All -- Raised
+
+AddToFunc   FuncFvwmReloadDecor
++ I FuncFvwmSetFont-WindowTitle * "xft:NanumMyeongjo:size=10:antialias=True"
++ I FuncFvwmSetFont-IconTitle   * "xft:NanumMyeongjo:size=10:antialias=True"
++ I BorderStyle	Simple
++ I TitleStyle	-- Raised
++ I ButtonStyle	All -- Raised
++ I FuncFvwmOverRideWindowLook
+
+# ----------------------------------------------------------------------------
+# Menu Style (menustyle)
+# ----------------------------------------------------------------------------
+
+MenuStyle * Hilight3DThickness -1
+MenuStyle * PopupDelayed, PopupDelay 100, PopdownImmediately, PopdownDelay
+MenuStyle * PopupOffset -3 100, TitleWarpOff
+MenuStyle * TitleUnderlines2, SeparatorsLong, TrianglesRelief
+MenuStyle * AnimationOff, AutomaticHotkeysOff, DoubleClickTime
+MenuStyle * BorderWidth 2, SidePic, SideColor
+MenuStyle * PopupAsSubmenu, HoldSubmenus, SubmenusRight
+MenuStyle * ItemFormat "%.5s%.1|%.5i%.5l%.5l%.5r%.5i%2.3>%5|"
+MenuStyle * VerticalItemSpacing 4 5, VerticalTitleSpacing 4 5
+
+FuncFvwmSetFont-Menu * "xft:NanumMyeongjo:size=10:antialias=True"
+BusyCursor DynamicMenu True
+
+# ----------------------------------------------------------------------------
+# Settings — Animation (enabled)
+# ----------------------------------------------------------------------------
+
+DestroyFunc FuncFvwmStartFvwmAnimate
+AddToFunc   FuncFvwmStartFvwmAnimate
++ I Module FvwmAnimate
+
+DestroyFunc FuncFvwmStopFvwmAnimate
+AddToFunc   FuncFvwmStopFvwmAnimate
++ I KillModule FvwmAnimate
+
+# ----------------------------------------------------------------------------
+# Settings — AutoRaise (disabled)
+# ----------------------------------------------------------------------------
+
+DestroyFunc FuncFvwmStartFvwmAutoRaise
+AddToFunc   FuncFvwmStartFvwmAutoRaise
+
+DestroyFunc FuncFvwmStopFvwmAutoRaise
+AddToFunc   FuncFvwmStopFvwmAutoRaise
+
+DestroyFunc FuncFvwmAddToMenusFvwmAutoRaise
+AddToFunc   FuncFvwmAddToMenusFvwmAutoRaise
+
+# ----------------------------------------------------------------------------
+# Settings — Events Handler (enabled)
+# ----------------------------------------------------------------------------
+
+DestroyFunc FuncFvwmStartFvwmEvent-Events
+AddToFunc   FuncFvwmStartFvwmEvent-Events
++ I Module FvwmEvent FvwmEvent-Events
+
+DestroyFunc FuncFvwmStopFvwmEvent-Events
+AddToFunc   FuncFvwmStopFvwmEvent-Events
++ I KillModule FvwmEvent FvwmEvent-Events
+
+DestroyFunc FuncFvwmAddToMenusStartFvwmEvent-Events
+AddToFunc   FuncFvwmAddToMenusStartFvwmEvent-Events
++ I + "Events &Handler%menu/window.xpm%" \
+	FuncFvwmRestartModuleByAlias FvwmEvent FvwmEvent-Events
+
+DestroyFunc FuncFvwmAddToMenusStopFvwmEvent-Events
+AddToFunc   FuncFvwmAddToMenusStopFvwmEvent-Events
++ I + "Stop Events &Handler%menu/quit.xpm%" killmodule FvwmEvent FvwmEvent-Events
+
+DestroyModuleConfig FvwmEvent-Events: *
+
+*FvwmEvent-Events: StartDelay 0
+*FvwmEvent-Events: Delay 0
+
+*FvwmEvent-Events: error            FuncFvwmEventsHandler_error
+*FvwmEvent-Events: add_window       FuncFvwmEventsHandler_add_window
+*FvwmEvent-Events: raise_window     FuncFvwmEventsHandler_raise_window
+*FvwmEvent-Events: lower_window     FuncFvwmEventsHandler_lower_window
+*FvwmEvent-Events: focus_change     FuncFvwmEventsHandler_focus_change
+*FvwmEvent-Events: destroy_window   FuncFvwmEventsHandler_destroy_window
+*FvwmEvent-Events: iconify          FuncFvwmEventsHandler_iconify
+*FvwmEvent-Events: deiconify        FuncFvwmEventsHandler_deiconify
+*FvwmEvent-Events: windowshade      FuncFvwmEventsHandler_windowshade
+*FvwmEvent-Events: dewindowshade    FuncFvwmEventsHandler_dewindowshade
+*FvwmEvent-Events: new_page         FuncFvwmEventsHandler_new_page
+*FvwmEvent-Events: new_desk         FuncFvwmEventsHandler_new_desk
+*FvwmEvent-Events: configure_window FuncFvwmEventsHandler_configure_window
+*FvwmEvent-Events: window_name      FuncFvwmEventsHandler_window_name
+*FvwmEvent-Events: icon_name        FuncFvwmEventsHandler_icon_name
+*FvwmEvent-Events: icon_file        FuncFvwmEventsHandler_icon_file
+*FvwmEvent-Events: icon_location    FuncFvwmEventsHandler_icon_location
+*FvwmEvent-Events: mini_icon        FuncFvwmEventsHandler_mini_icon
+*FvwmEvent-Events: default_icon     FuncFvwmEventsHandler_default_icon
+*FvwmEvent-Events: res_class        FuncFvwmEventsHandler_res_class
+*FvwmEvent-Events: res_name         FuncFvwmEventsHandler_res_name
+*FvwmEvent-Events: end_windowlist   FuncFvwmEventsHandler_end_windowlist
+*FvwmEvent-Events: end_config_info  FuncFvwmEventsHandler_end_config_info
+*FvwmEvent-Events: config_info      FuncFvwmEventsHandler_config_info
+*FvwmEvent-Events: string           FuncFvwmEventsHandler_string
+*FvwmEvent-Events: map              FuncFvwmEventsHandler_map
+*FvwmEvent-Events: visible_name     FuncFvwmEventsHandler_visible_name
+*FvwmEvent-Events: sendconfig       FuncFvwmEventsHandler_sendconfig
+*FvwmEvent-Events: restack          FuncFvwmEventsHandler_restack
+*FvwmEvent-Events: visible_icon_name FuncFvwmEventsHandler_visible_icon_name
+*FvwmEvent-Events: leave_window      FuncFvwmEventsHandler_leave_window
+*FvwmEvent-Events: enter_window      FuncFvwmEventsHandler_enter_window
+*FvwmEvent-Events: property_change   FuncFvwmEventsHandler_property_change
+*FvwmEvent-Events: startup          FuncFvwmEventsHandler_startup
+*FvwmEvent-Events: shutdown         FuncFvwmEventsHandler_shutdown
+*FvwmEvent-Events: unknown          FuncFvwmEventsHandler_unknown
+
+DestroyFunc FuncFvwmEventsHandlerVerbose
+AddToFunc   FuncFvwmEventsHandlerVerbose
++ I Nop
+
+DestroyFunc FuncFvwmEventsHandler_error
+AddToFunc   FuncFvwmEventsHandler_error
++ I FuncFvwmEventsHandlerVerbose error
+
+DestroyFunc FuncFvwmEventsHandler_add_window
+AddToFunc   FuncFvwmEventsHandler_add_window
++ I FuncFvwmEventsHandlerVerbose add_window
+
+DestroyFunc FuncFvwmEventsHandler_raise_window
+AddToFunc   FuncFvwmEventsHandler_raise_window
++ I FuncFvwmEventsHandlerVerbose raise_window
+
+DestroyFunc FuncFvwmEventsHandler_lower_window
+AddToFunc   FuncFvwmEventsHandler_lower_window
++ I FuncFvwmEventsHandlerVerbose lower_window
+
+DestroyFunc FuncFvwmEventsHandler_focus_change
+AddToFunc   FuncFvwmEventsHandler_focus_change
++ I FuncFvwmEventsHandlerVerbose focus_change
+
+DestroyFunc FuncFvwmEventsHandler_destroy_window
+AddToFunc   FuncFvwmEventsHandler_destroy_window
++ I FuncFvwmEventsHandlerVerbose destroy_window
+
+DestroyFunc FuncFvwmEventsHandler_iconify
+AddToFunc   FuncFvwmEventsHandler_iconify
++ I FuncFvwmEventsHandlerVerbose iconify
+
+DestroyFunc FuncFvwmEventsHandler_deiconify
+AddToFunc   FuncFvwmEventsHandler_deiconify
++ I FuncFvwmEventsHandlerVerbose deiconify
+
+DestroyFunc FuncFvwmEventsHandler_windowshade
+AddToFunc   FuncFvwmEventsHandler_windowshade
++ I FuncFvwmEventsHandlerVerbose windowshade
+
+DestroyFunc FuncFvwmEventsHandler_dewindowshade
+AddToFunc   FuncFvwmEventsHandler_dewindowshade
++ I FuncFvwmEventsHandlerVerbose dewindowshade
+
+DestroyFunc FuncFvwmEventsHandler_new_page
+AddToFunc   FuncFvwmEventsHandler_new_page
++ I FuncFvwmEventsHandlerVerbose new_page
+
+DestroyFunc FuncFvwmEventsHandler_new_desk
+AddToFunc   FuncFvwmEventsHandler_new_desk
++ I FuncFvwmEventsHandlerVerbose new_desk
+
+DestroyFunc FuncFvwmEventsHandler_configure_window
+AddToFunc   FuncFvwmEventsHandler_configure_window
++ I FuncFvwmEventsHandlerVerbose configure_window
+
+DestroyFunc FuncFvwmEventsHandler_window_name
+AddToFunc   FuncFvwmEventsHandler_window_name
++ I FuncFvwmEventsHandlerVerbose window_name
+
+DestroyFunc FuncFvwmEventsHandler_icon_name
+AddToFunc   FuncFvwmEventsHandler_icon_name
++ I FuncFvwmEventsHandlerVerbose icon_name
+
+DestroyFunc FuncFvwmEventsHandler_icon_file
+AddToFunc   FuncFvwmEventsHandler_icon_file
++ I FuncFvwmEventsHandlerVerbose icon_file
+
+DestroyFunc FuncFvwmEventsHandler_icon_location
+AddToFunc   FuncFvwmEventsHandler_icon_location
++ I FuncFvwmEventsHandlerVerbose icon_location
+
+DestroyFunc FuncFvwmEventsHandler_mini_icon
+AddToFunc   FuncFvwmEventsHandler_mini_icon
++ I FuncFvwmEventsHandlerVerbose mini_icon
+
+DestroyFunc FuncFvwmEventsHandler_default_icon
+AddToFunc   FuncFvwmEventsHandler_default_icon
++ I FuncFvwmEventsHandlerVerbose default_icon
+
+DestroyFunc FuncFvwmEventsHandler_res_class
+AddToFunc   FuncFvwmEventsHandler_res_class
++ I FuncFvwmEventsHandlerVerbose res_class
+
+DestroyFunc FuncFvwmEventsHandler_res_name
+AddToFunc   FuncFvwmEventsHandler_res_name
++ I FuncFvwmEventsHandlerVerbose res_name
+
+DestroyFunc FuncFvwmEventsHandler_end_windowlist
+AddToFunc   FuncFvwmEventsHandler_end_windowlist
++ I FuncFvwmEventsHandlerVerbose end_windowlist
+
+DestroyFunc FuncFvwmEventsHandler_end_config_info
+AddToFunc   FuncFvwmEventsHandler_end_config_info
++ I FuncFvwmEventsHandlerVerbose end_config_info
+
+DestroyFunc FuncFvwmEventsHandler_config_info
+AddToFunc   FuncFvwmEventsHandler_config_info
++ I FuncFvwmEventsHandlerVerbose config_info
+
+DestroyFunc FuncFvwmEventsHandler_string
+AddToFunc   FuncFvwmEventsHandler_string
++ I FuncFvwmEventsHandlerVerbose string
+
+DestroyFunc FuncFvwmEventsHandler_map
+AddToFunc   FuncFvwmEventsHandler_map
++ I FuncFvwmEventsHandlerVerbose map
+
+DestroyFunc FuncFvwmEventsHandler_visible_name
+AddToFunc   FuncFvwmEventsHandler_visible_name
++ I FuncFvwmEventsHandlerVerbose visible_name
+
+DestroyFunc FuncFvwmEventsHandler_sendconfig
+AddToFunc   FuncFvwmEventsHandler_sendconfig
++ I FuncFvwmEventsHandlerVerbose sendconfig
+
+DestroyFunc FuncFvwmEventsHandler_restack
+AddToFunc   FuncFvwmEventsHandler_restack
++ I FuncFvwmEventsHandlerVerbose restack
+
+DestroyFunc FuncFvwmEventsHandler_visible_icon_name
+AddToFunc   FuncFvwmEventsHandler_visible_icon_name
++ I FuncFvwmEventsHandlerVerbose visible_icon_name
+
+DestroyFunc FuncFvwmEventsHandler_leave_window
+AddToFunc   FuncFvwmEventsHandler_leave_window
++ I FuncFvwmEventsHandlerVerbose leave_window
+
+DestroyFunc FuncFvwmEventsHandler_enter_window
+AddToFunc   FuncFvwmEventsHandler_enter_window
++ I FuncFvwmEventsHandlerVerbose enter_window
+
+DestroyFunc FuncFvwmEventsHandler_property_change
+AddToFunc   FuncFvwmEventsHandler_property_change
++ I FuncFvwmEventsHandlerVerbose property_change
+
+DestroyFunc FuncFvwmEventsHandler_startup
+AddToFunc   FuncFvwmEventsHandler_startup
++ I FuncFvwmEventsHandlerVerbose startup
+
+DestroyFunc FuncFvwmEventsHandler_shutdown
+AddToFunc   FuncFvwmEventsHandler_shutdown
++ I FuncFvwmEventsHandlerVerbose shutdown
+
+DestroyFunc FuncFvwmEventsHandler_unknown
+AddToFunc   FuncFvwmEventsHandler_unknown
++ I FuncFvwmEventsHandlerVerbose unknown
+
+# ----------------------------------------------------------------------------
+# Settings — Icon Styles (native)
+# ----------------------------------------------------------------------------
+
+DestroyFunc  FuncFvwmAddToMenusWMIcons
+AddToFunc    FuncFvwmAddToMenusWMIcons
+
+# ----------------------------------------------------------------------------
+# Settings — Xinerama (disabled)
+# ----------------------------------------------------------------------------
+
+Xinerama False
+XineramaSls False
+UnsetEnv FT_XINERAMA_PWIDTH
+
+# ----------------------------------------------------------------------------
+# Settings — Menu System (disabled)
+# ----------------------------------------------------------------------------
+
+DestroyMenu MenuFvwmMenuSystem
+
+# ----------------------------------------------------------------------------
+# Settings — Auto Menus / Headlines (enabled)
+# ----------------------------------------------------------------------------
+
+AddToMenu MenuFvwmWebBrowsing
++ "%menu/www.xpm%Headlines" Popup MenuFvwmHeadlines
+
+DestroyFunc FuncFvwmMenuHeadlines
+AddToFunc   FuncFvwmMenuHeadlines
++ I PipeRead `fvwm-menu-headlines --frontpage --wm-icons --site $0`
+
+DestroyMenu MenuFvwmHeadlines
+AddToMenu   MenuFvwmHeadlines "Headlines" Title
++ MissingSubmenuFunction FuncFvwmMenuHeadlines
++ "%menu/www.xpm%FreshMeat"  Popup freshmeat
++ "%menu/www.xpm%LinuxToday" Popup linuxtoday
++ "%menu/www.xpm%Slashdot"   Popup slashdot
++ "%menu/www.xpm%LinuxApps"  Popup linuxapps
++ "%menu/www.xpm%DaemonNews" Popup daemonnews
++ "%menu/www.xpm%GNOME News" Popup gnome-news
++ "%menu/www.xpm%KDE News"   Popup kde-news
++ "%menu/www.xpm%RootPrompt" Popup rootprompt
++ "%menu/www.xpm%NewsForge"  Popup newsforge
++ "%menu/www.xpm%Kuro5hin"   Popup kuro5hin
++ "%menu/www.xpm%BBSpot"     Popup bbspot
++ "%menu/www.xpm%LinuxFr"    Popup linuxfr
++ "%menu/www.xpm%ThinkGeek"  Popup thinkgeek
++ "" Nop
++ "%menu/www.xpm%CNN"        Popup cnn
++ "%menu/www.xpm%BBC"        Popup bbc
++ "" Nop
++ "%menu/refresh.xpm%Reset all"  FuncFvwmResetHeadlines
+
+DestroyFunc FuncFvwmResetHeadlines
+AddToFunc   FuncFvwmResetHeadlines
++ I DestroyMenu freshmeat
++ I DestroyMenu linuxtoday
++ I DestroyMenu slashdot
++ I DestroyMenu linuxapps
++ I DestroyMenu daemonnews
++ I DestroyMenu gnome-news
++ I DestroyMenu kde-news
++ I DestroyMenu rootprompt
++ I DestroyMenu newsforge
++ I DestroyMenu kuro5hin
++ I DestroyMenu bbspot
++ I DestroyMenu linuxfr
++ I DestroyMenu thinkgeek
++ I DestroyMenu cnn
++ I DestroyMenu bbc
+
+# ----------------------------------------------------------------------------
+# Settings — Background (theme) — 실제 배경 실행은 colors 파일에 있음
+# ----------------------------------------------------------------------------
+
+# ----------------------------------------------------------------------------
+# Settings — Banner (enabled)
+# ----------------------------------------------------------------------------
+
+*FvwmBanner: Pixmap $[FVWM_USERDIR]/images/banner/fvwm-logo-clearglass.png
+*FvwmBanner: Timeout 5
+AddToFunc StartFunction I Module FvwmBanner
+
+Style "FvwmBanner" StaysOnTop, Sticky
+
+# ----------------------------------------------------------------------------
+# Settings — Session Manager (xsm)
+# ----------------------------------------------------------------------------
+
+SetEnv SESSION_MANAGER_NAME xsm
+
+DestroyFunc FuncFvwmSaveSession
+DestroyFunc FuncFvwmSaveQuitSession
+
+# ----------------------------------------------------------------------------
+# Settings — Stroke (disabled)
+# ----------------------------------------------------------------------------
+
+DestroyFunc FuncFvwmStartStroke
+AddToFunc   FuncFvwmStartStroke
+
+DestroyFunc FuncFvwmStopStroke
+AddToFunc   FuncFvwmStopStroke
+
+# ----------------------------------------------------------------------------
+# Settings — Wheel (disabled)
+# ----------------------------------------------------------------------------
+
+DestroyFunc FuncFvwmStartWheel
+AddToFunc   FuncFvwmStartWheel
+
+DestroyFunc FuncFvwmStopWheel
+AddToFunc   FuncFvwmStopWheel
+
+# Startup은 startup 파일로 분리됨

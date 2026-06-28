@@ -1,0 +1,135 @@
+# =============================================================================
+# config — FVWM 2.7.0 시작 설정 파일 (fvwm-themes 제거, 단일 설정)
+# =============================================================================
+
+# ----------------------------------------------------------------------------
+# 환경 변수 및 이미지 경로
+# ----------------------------------------------------------------------------
+
+SetEnv FT_DATADIR '/usr/share/fvwm'
+ImagePath $[FVWM_USERDIR]/images:$[FT_DATADIR]/images:/usr/include/X11/bitmaps:/usr/include/X11/pixmaps
+ImagePath +
+
+# ----------------------------------------------------------------------------
+# 모듈 헬퍼 함수
+# ----------------------------------------------------------------------------
+
+DestroyFunc FuncFvwmStopModule
+AddToFunc   FuncFvwmStopModule
++ I KillModule $0
+
+DestroyFunc FuncFvwmStopModuleByAlias
+AddToFunc   FuncFvwmStopModuleByAlias
++ I KillModule $0 $1
+
+DestroyFunc FuncFvwmRestartModule
+AddToFunc   FuncFvwmRestartModule
++ I FuncFvwmStopModule $0
++ I Module $0
+
+DestroyFunc FuncFvwmRestartModuleByAlias
+AddToFunc   FuncFvwmRestartModuleByAlias
++ I FuncFvwmStopModuleByAlias $0 $1
++ I Module $0 $1 $2
+
+DestroyFunc FuncFvwmRemoveAllButtons
+AddToFunc   FuncFvwmRemoveAllButtons
++ I Style "*" NoButton 1, NoButton 3, NoButton 5, NoButton 7, NoButton 9
++ I Style "*" NoButton 2, NoButton 4, NoButton 6, NoButton 8, NoButton 0
++ I TitleStyle Height 5
+
+DestroyFunc FuncFvwmShowVersionInfo
+AddToFunc   FuncFvwmShowVersionInfo
++ I FuncFvwmShowMessage "FVWM Version" "$[version.line]"
+
+# ----------------------------------------------------------------------------
+# 색상 설정 로드
+# ----------------------------------------------------------------------------
+
+Read $[FVWM_USERDIR]/colors
+
+# ----------------------------------------------------------------------------
+# 기본 설정 로드 (globalfeel, fonts, globallook, buttons, cursors, bindings,
+# functions, functions-appbind, styles, windowlook, menustyle, settings/*,
+# startup 등)
+# ----------------------------------------------------------------------------
+
+Read $[FVWM_USERDIR]/settings
+
+# ----------------------------------------------------------------------------
+# 메뉴 설정 로드
+# ----------------------------------------------------------------------------
+
+Read $[FVWM_USERDIR]/menus
+
+# ----------------------------------------------------------------------------
+# 창 조작 메뉴 로드 (마우스 버튼 / 타이틀바 / 스크린세이버)
+# ----------------------------------------------------------------------------
+
+Read $[FVWM_USERDIR]/windowops
+
+# ----------------------------------------------------------------------------
+# 패널 설정 로드 (CDE buttonbar, FvwmPager, 아이콘 설정)
+# ----------------------------------------------------------------------------
+
+Read $[FVWM_USERDIR]/panel
+
+# ----------------------------------------------------------------------------
+# 시작 시 실행 항목 로드 (로케일, 입력기, 백그라운드 실행)
+# ----------------------------------------------------------------------------
+
+Read $[FVWM_USERDIR]/startup
+
+# ----------------------------------------------------------------------------
+# StartFunction / InitFunction / RestartFunction
+# ----------------------------------------------------------------------------
+
+DestroyFunc StartFunction
+AddToFunc   StartFunction
++ I Module FvwmBanner
+
+DestroyFunc InitFunction
+AddToFunc   InitFunction
++ I FuncFvwmStartFvwmAnimate
++ I FuncFvwmStartThemeBackground
++ I FuncFvwmStartColors
++ I FuncFvwmStartBindings
++ I FuncFvwmStartWindowButtons
++ I FuncFvwmStartFvwmEvent-Events
++ I FuncFvwmStartThemeModules
++ I Exec exec ibus-daemon -drx
++ I Schedule 2000 Exec exec 1password --silent
++ I Schedule 3000 Exec exec telegram-desktop -startintray
+
+DestroyFunc RestartFunction
+AddToFunc   RestartFunction
++ I FuncFvwmStartFvwmAnimate
++ I FuncFvwmStartThemeBackground
++ I FuncFvwmStartColors
++ I FuncFvwmStartBindings
++ I FuncFvwmStartWindowButtons
++ I FuncFvwmStartFvwmEvent-Events
++ I FuncFvwmStartThemeModules
+
+DestroyFunc SessionInitFunction
+AddToFunc   SessionInitFunction
++ I FuncFvwmStartFvwmAnimate
++ I FuncFvwmStartThemeBackground
++ I FuncFvwmStartColors
++ I FuncFvwmStartBindings
++ I FuncFvwmStartWindowButtons
++ I FuncFvwmStartFvwmEvent-Events
++ I FuncFvwmStartThemeModules
++ I Exec exec ibus-daemon -drx
++ I Schedule 2000 Exec exec 1password --silent
++ I Schedule 3000 Exec exec telegram-desktop -startintray
+
+DestroyFunc SessionRestartFunction
+AddToFunc   SessionRestartFunction
++ I FuncFvwmStartFvwmAnimate
++ I FuncFvwmStartThemeBackground
++ I FuncFvwmStartColors
++ I FuncFvwmStartBindings
++ I FuncFvwmStartWindowButtons
++ I FuncFvwmStartFvwmEvent-Events
++ I FuncFvwmStartThemeModules

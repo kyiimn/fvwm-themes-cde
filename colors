@@ -1,0 +1,181 @@
+# =============================================================================
+# colors — 색상 설정 (Solaris CDE 팔레트)
+# Solaris CDE 색상 (toastytech.com 스크린샷 기준):
+#   워크스페이스 배경: #6B6B9E (퍼플 블루)
+#   활성 창 타이틀:    #B56A90 (로즈 마젠타)
+#   비활성 창 타이틀:  #A8B8CC (블루 그레이)
+#   프론트 패널:       #B4C7DC (라이트 블루 그레이)
+#   메뉴 배경:         #D6DCE6 (매우 밝은 블루 그레이)
+#   워크스페이스 버튼:  #7A70B0 (퍼플)
+#   그림자:           #4A4A6A (다크 퍼플)
+#   하이라이트:        #C8C8E0 (라이트 퍼플)
+# =============================================================================
+
+# ----------------------------------------------------------------------------
+# I. FVWM Colorsets
+# ----------------------------------------------------------------------------
+
+# Default colorset — workspace 배경 (퍼플 블루)
+Colorset 0 fg white, bg #6B6B9E, Plain, NoShape
+
+# Window decorations — window title, inactive and active
+Colorset 1 fg black, bg #ADB5C6, Plain, NoShape
+Colorset 2 fg white, bg #B54A7B, Plain, NoShape
+
+# Window borders, inactive and active
+Colorset 3 fg black, bg #ADB5C6, Plain, NoShape
+Colorset 4 fg white, bg #B54A7B, Plain, NoShape
+
+# Background for window title, buttons and border
+DestroyFunc FuncFvwmDecorBackground
+AddToFunc   FuncFvwmDecorBackground
++ I TitleStyle	AllInactive Colorset 1 -- Raised
++ I TitleStyle	AllActive   Colorset 2 -- Raised
++ I ButtonStyle	All Simple -- UseTitleStyle
+
+# Menus — inactive menu item fg+bg and menu face
+Colorset 5 fg black, bg #ADB5C6, Plain, NoShape
+# Active menu item fg+bg
+Colorset 6 fg white, bg #9494A5, Plain, NoShape
+# Greyed menu item fg
+Colorset 7 fg #6A6A7A, bg #ADB5C6, Plain, NoShape
+
+# ----------------------------------------------------------------------------
+# II. Module Colorsets
+# ----------------------------------------------------------------------------
+
+# Tray/Eyes/Logo용 — hi/sh로 sunken relief 그림자 효과
+Colorset 8 fg white, bg #ADB5C6, hi #C0C8D8, sh #5A5A6E, Plain, NoShape
+
+# TaskBar용 — hi/sh로 3D 버튼 relief 효과
+Colorset 9 fg white, bg #ADB5C6, hi #C8D0E0, sh #8A92A8, fgsh #000000, Plain, NoShape
+
+# Common Colorsets — default for modules (panel)
+Colorset 10 fg white, bg #ADB5C6, Plain, NoShape
+# Default hilight (panel buttons, arrows — Solaris CDE: same as panel)
+Colorset 11 fg white, bg #ADB5C6, hi #E0E6F0, sh #6A6A7A, Plain, NoShape
+
+# CDE 패널 버튼 hover용 (마우스 오버 시)
+Colorset 28 fg white, bg #9494A5, hi #B0B0C4, sh #6A6A7A, Plain, NoShape
+# Special (gradient)
+Colorset 12 fg white, bg #524A8C, \
+	VGradient 26 #524A8C #847BBD, NoShape
+# Swallowed window
+Colorset 13 fg white, bg #ADB5C6, \
+	hi #C8D0E0, sh #8A92A8, Plain, NoShape
+# default2 (FvwmPager or to get more colors in Buttons)
+Colorset 14 fg white, bg #ADB5C6, Plain, NoShape
+# default hilight2
+Colorset 15 fg white, bg #524A8C, Plain, NoShape
+# tips/balloons
+Colorset 16 fg black, bg #D6DCE6, Plain, NoShape
+
+# Window List Module Colorsets
+# standard item
+Colorset 17 fg white, bg #ADB5C6, Plain, NoShape
+# active item
+Colorset 18 fg white, bg #B54A7B, Plain, NoShape
+# iconified item
+Colorset 19 fg white, bg #524A8C, Plain, NoShape
+# pointed item
+Colorset 20 fg white, bg #31315A, Plain, NoShape
+
+# Other Module Colorsets
+# FvwmIdent
+Colorset 21 fg black, bg #D6DCE6, Plain, NoShape
+# FvwmConsole
+Colorset 22 fg black, bg #D6DCE6, Plain, NoShape
+
+# Workspace 버튼 전용 — 눌려지지 않음 (raised: 상/좌=hi, 하/우=sh)
+Colorset 24 fg #ffffff, bg #63639C, hi #8686A9, sh #29294A, fgsh #000000, Plain, NoShape
+# Workspace 버튼 전용 — 눌려진/활성 (hi/sh 교차로 sunken 효과)
+Colorset 25 fg #ffffff, bg #63639C, hi #29294A, sh #8686A9, fgsh #000000, Plain, NoShape
+
+# TaskBar 포커스 버튼용 (포커스가 있는 창 — sunken: hi/sh 교차, 글자 검정)
+Colorset 26 fg white, bg #9494A5, hi #6A6A7A, sh #A8A8BA, fgsh #000000, Plain, NoShape
+# TaskBar hover/선택 버튼용 (raised)
+Colorset 27 fg black, bg #888F9D, hi #A0A6B4, sh #5A5A6A, Plain, NoShape
+
+# Workspace button colors (white text with dark shadow)
+Colorset 40 fg #ffffff, bg #63639C, hi #ffffff, sh #000000, Plain, NoShape
+Colorset 41 fg #ffffff, bg #6B6B9E, hi #ffffff, sh #000000, Plain, NoShape
+Colorset 42 fg #ffffff, bg #B54A7B, hi #ffffff, sh #000000, Plain, NoShape
+Colorset 43 fg #ffffff, bg #31315A, hi #ffffff, sh #000000, Plain, NoShape
+
+# ----------------------------------------------------------------------------
+# III. Application Colorsets
+# ----------------------------------------------------------------------------
+
+# regular terminal
+Colorset 30 fg white, bg #000000, Plain, NoShape
+# admin terminal
+Colorset 31 fg white, bg #31315A, Plain, NoShape
+# remote terminal
+Colorset 32 fg white, bg #ADB5C6, Plain, NoShape
+# viewer terminal
+Colorset 33 fg white, bg #ADB5C6, Plain, NoShape
+# application run in the terminal, text editor
+Colorset 34 fg white, bg #000000, Plain, NoShape
+# dialog main area
+Colorset 35 fg black, bg #ADB5C6, Plain, NoShape
+# dialog text area
+Colorset 36 fg black, bg #C8C8E0, Plain, NoShape
+
+# ----------------------------------------------------------------------------
+# IV. Start/Stop Functions
+# ----------------------------------------------------------------------------
+
+DestroyFunc FuncFvwmStartColors
+AddToFunc   FuncFvwmStartColors
++ I DestroyFunc FuncFvwmShowColourTable
++ I AddToFunc   FuncFvwmShowColourTable
++ I + I FvwmButtons FvwmButtons-ColourTable
+
+DestroyFunc FuncFvwmStopColors
+AddToFunc   FuncFvwmStopColors
++ I FuncFvwmStopModuleByAlias FvwmButtons FvwmButtons-ColourTable
++ I DestroyModuleConfig FvwmButtons-ColourTable: *
++ I DestroyFunc FuncFvwmToggleColorsFile
++ I DestroyFunc FuncFvwmShowColourTable
++ I AddToFunc   FuncFvwmShowColourTable
++ I + I FuncFvwmNoColourTable
+
+DestroyFunc FuncFvwmToggleColorsFile
+AddToFunc   FuncFvwmToggleColorsFile
++ I None ("* - CDE_COLORS_SCHEME") FuncFvwmViewFile "CDE_COLORS_SCHEME"
++ I Next ("* - CDE_COLORS_SCHEME") Delete
+
+*FvwmButtons-ColourTable: Frame       0
+*FvwmButtons-ColourTable: Geometry    324x44
+*FvwmButtons-ColourTable: Rows        1
+*FvwmButtons-ColourTable: Columns     8
+*FvwmButtons-ColourTable: BoxSize     fixed
+*FvwmButtons-ColourTable: Padding     0 0
+*FvwmButtons-ColourTable: (Title [1], Back #6B6B9E, Fore white, \
+	Action FuncFvwmToggleColorsFile)
+*FvwmButtons-ColourTable: (Title [2], Back #A8B8CC, Fore black, \
+	Action FuncFvwmToggleColorsFile)
+*FvwmButtons-ColourTable: (Title [3], Back #B56A90, Fore white, \
+	Action FuncFvwmToggleColorsFile)
+*FvwmButtons-ColourTable: (Title [4], Back #D6DCE6, Fore black, \
+	Action FuncFvwmToggleColorsFile)
+*FvwmButtons-ColourTable: (Title [5], Back #B4C7DC, Fore black, \
+	Action FuncFvwmToggleColorsFile)
+*FvwmButtons-ColourTable: (Title [6], Back #7A70B0, Fore white, \
+	Action FuncFvwmToggleColorsFile)
+*FvwmButtons-ColourTable: (Title [7], Back #4A4A6A, Fore white, \
+	Action FuncFvwmToggleColorsFile)
+*FvwmButtons-ColourTable: (Title [8], Back #C8C8E0, Fore black, \
+	Action FuncFvwmToggleColorsFile)
+
+# ----------------------------------------------------------------------------
+# V. 배경 (Background) — Solaris CDE 퍼플 블루
+# ----------------------------------------------------------------------------
+
+DestroyFunc FuncFvwmStartThemeBackground
+AddToFunc   FuncFvwmStartThemeBackground
++ I Exec exec xsetroot -solid "#6B6B9E"
+
+DestroyFunc FuncFvwmStopThemeBackground
+AddToFunc   FuncFvwmStopThemeBackground
++ I Nop

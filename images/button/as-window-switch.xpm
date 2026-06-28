@@ -1,0 +1,28 @@
+/* XPM */
+static char *as-switchwindow-a[] = {
+/* width height num_colors chars_per_pixel */
+"    15    15        6            1",
+/* colors */
+". c #ffffff",
+"# c #5f5f5f",
+"a c #bfbfbf",
+"b c #b3b3b3",
+"c c #666666",
+"d c #000000",
+/* pixels */
+"..............#",
+".aaaaaaaaaaaa##",
+".abbbbbcdbbba##",
+".abbbbcddbbba##",
+".abbbcdddbbba##",
+".abbcddddbbba##",
+".abcdddddbbba##",
+".abcdddddbbba##",
+".abbcddddbbba##",
+".abbbcdddbbba##",
+".abbbbcddbbba##",
+".abbbbbcdbbba##",
+".aaaaaaaaaaaa##",
+".##############",
+"###############"
+};

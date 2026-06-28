@@ -1,0 +1,28 @@
+/* XPM */
+static char *as-kill[] = {
+/* width height num_colors chars_per_pixel */
+"    15    15        6            1",
+/* colors */
+". c #ffffff",
+"# c #5f5f5f",
+"a c #bfbfbf",
+"b c #000000",
+"c c #666666",
+"d c #b3b3b3",
+/* pixels */
+"..............#",
+".aaaaaaaaaaaa##",
+".abcddddddcba##",
+".acbcddddcbca##",
+".adcbcddcbcda##",
+".addcbccbcdda##",
+".adddcbbcddda##",
+".adddcbbcddda##",
+".addcbccbcdda##",
+".adcbcddcbcda##",
+".acbcddddcbca##",
+".abcddddddcba##",
+".aaaaaaaaaaaa##",
+".##############",
+"###############"
+};

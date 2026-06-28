@@ -1,168 +1,118 @@
-# FVWM CDE Theme — AGENTS.md
+# AGENTS.md — ~/.fvwm
 
-## What This Is
+FVWM 2.7.0 window manager configuration. Static single-config setup, migrated from fvwm-themes to a flat file layout. No build system, no tests, no package manager — just FVWM config files.
 
-An FVWM theme that emulates CDE (Common Desktop Environment). Part of the `fvwm-themes` system — configured via `.cfg` component files, not bare FVWM config.
+## Architecture
 
-## Directory Layout
+`config` is the entry point. FVWM auto-discovers it at `$HOME/.fvwm/config` (first hit in the search order). It `Read`s the rest in order:
 
-| Path | Purpose |
-|---|---|
-| `theme.cfg` | **Master component registry.** Declares all components, their dependencies, options, and load order. Every file loaded by FVWM is declared here. |
-| `theme-name.cfg` | Theme name metadata |
-| `settings.cfg` | Sub-component options (animation, sound player, background, icon styles, session manager, xinerama, etc.) |
-| `background.cfg` | Background image/color options |
-| `colors.cfg` | Color scheme selector (41 CDE palettes via FvwmM4) |
-| `bindings.cfg` | Keyboard shortcut variant selector |
-| `modules.cfg` | Panel size option (Small / Large / None) |
-| `buttons.cfg` | Window button variant selector |
-| `fonts.cfg` | Font variant selector |
-| `menustyle.cfg` | Menu style variant selector |
-| `windowlook.cfg` | Window decoration variant selector |
-
-### Core Components (loaded by `theme.cfg`)
-
-| File | Purpose |
-|---|---|
-| `fonts` | Font function definitions (`FuncFvwmSetFont-*`). Actual font strings are set in the files that *call* these functions (see below). |
-| `windowlook` | Window title bar font, icon title font, border style, button styles |
-| `menustyle` | Menu font, menu layout options |
-| `menus` | Root menu (`MenuFvwmRoot`) — XDG application categories, theme management, window ops, quit |
-| `menus-programs` | Screen saver, window manager switcher menus. (Old Shells/Programs/System menus removed — replaced by XDG menu) |
-| `modules/fonts` | Module-specific fonts (Pager BalloonFont, SmallFont) |
-| `modules/main` | Module startup/stop functions. Loads `FvwmButtons-Panel` |
-| `modules/styles` | Window styles for FvwmButtons-Panel and modules |
-| `modules/buttonbar/large` | Large CDE panel layout (860×77) |
-| `modules/buttonbar/small` | Small CDE panel layout (573×51) |
-| `modules/create-buttonbar-config` | Perl script that dynamically generates panel config based on screen resolution |
-| `bindings` | Key and mouse bindings. Uses `KeyMM` custom macro for modifier-restricted keys |
-| `bindings.restrict-modifiers.yes/no` | Variant files — `yes` adds Shift requirement to Alt-Fn keys |
-| `bindings.switch-mouse-2-3.yes/no` | Variant files — swap mouse buttons 2 and 3 |
-| `buttons` | Window button layout (MWM style), mouse bindings on buttons |
-| `functions` | Core FVWM functions (maximize, iconify, window list, etc.) |
-| `functions-appbind` | Application bindings (terminal, editor, browser, mail, etc.) — **still uses xterm** |
-| `globalfeel` | Focus policy, click-to-raise, snap/attraction settings |
-| `globallook` | Default colorsets, FvwmIdent config |
-| `styles` | Per-application window styles (sticky, no-title, etc.) |
-| `cursors` | Cursor definitions |
-| `sound` | Sound event files |
-| `startup` | Start/Init/Restart function hooks (currently empty) |
-| `images/` | Theme images (decor, menu icons, module icons) |
-| `images/module/` | Panel button icons, has `large/` and `small/` subdirs |
-| `scripts/` | FvwmScript applets (`FvwmApplet-CDEDayLarge`, `FvwmApplet-CDEDaySmall`) |
-| `colors/main/` | Main colorset definitions |
-| `colors/schemes/` | 41 CDE color scheme `.dp` files (Alpine, Arizona, etc.) |
-
-### Personal Override Layer
-
-`~/.fvwm/themes/personal/` — files here override theme defaults via the `*-extra` component mechanism. Key files:
-- `menus-extra` — add personal menu entries
-- `functions-appbind-extra` — override application bindings
-
-## Font Configuration
-
-Fonts use **XFT format** (FreeType). Pattern: `"xft:FontFamily:size=N:antialias=True"`
-
-Font assignments are split across multiple files:
-
-| Where | What | Currently Set To |
-|---|---|---|
-| `windowlook` (lines 1-2, 15-16) | Window title, Icon title | `xft:Ubuntu Nerd Font:size=14/12` |
-| `menustyle` (line 11) | Menu font | `xft:Ubuntu Nerd Font:size=14` |
-| `modules/fonts` (lines 2-9) | Pager BalloonFont, SmallFont | `xft:Ubuntu Nerd Font:size=12/8` |
-| `fonts` (line 19) | FvwmIdent | `xft:UbuntuMono Nerd Font:size=13` |
-
-The `fonts` file defines *functions* (`FuncFvwmSetFont-WindowTitle`, etc.) that other files call with the actual font string. Changing a font requires updating the calling site, not the function definition.
-
-## CDE Panel (FvwmButtons-Panel)
-
-The CDE front panel is a `FvwmButtons` module:
-
-- **Layout configs**: `modules/buttonbar/large` (860×77) and `modules/buttonbar/small` (573×51)
-- **Dynamic config**: `modules/create-buttonbar-config` (Perl) — generates config based on screen width, panel button count
-- **Size selection**: Controlled by `modules.cfg` option `option.default=1` (1=small, 2=large, 3=disabled). Change `option.default=2` for large.
-- **Panel sections**: Menu button (left), drag handle, iconify button (right), center panel (Swallow FvwmButton-CenterPanel + xclock), drawer buttons with arrow icons
-- **Module startup**: `modules/main` — `FuncFvwmStartThemeModules` starts the panel
-
-## Menu System
-
-### Root Menu (`menus` → `MenuFvwmRoot`)
-
-XDG application menus loaded via `PipeRead` at startup:
-
-```fvwm
-PipeRead `xdg_menu --format fvwm2 --root-menu /etc/xdg/menus/arch-applications.menu | sed 's/xterm -e/kitty -e/g'`
+```
+config → colors → settings → menus → windowops → panel → startup
 ```
 
-This replaces the old hardcoded Shells/Programs/System/Personal menus. Categories mapped:
-
-| Root Menu Entry | XDG Popup |
+| File | Role |
 |---|---|
-| Accessories | `xdg_menu-Accessories` |
-| Internet | `xdg_menu-Internet` |
-| Office | `xdg_menu-Office` |
-| Programming | `xdg_menu-Development` |
-| Graphics | `xdg_menu-Graphics` |
-| Sound & Video | `xdg_menu-Multimedia` |
-| Games | `xdg_menu-Games` |
-| Education | `xdg_menu-Education` |
-| System Tools | `xdg_menu-System` |
-| Settings | `xdg_menu-Settings` |
+| `config` | Entry point. Env vars, ImagePath, helper functions, StartFunction/InitFunction. |
+| `colors` | 41 Colorsets (Solaris CDE palette: purple-blue workspace, rose-magenta active windows, light blue-gray panel/menus). `FuncFvwmDecorBackground`, color table. Background: `xsetroot -solid "#6B6B9E"`. |
+| `settings` | Global feel, fonts, global look, buttons, cursors, bindings, functions, app bindings, styles, window look, menu style, event handler, animation, banner, session manager. ~1400 lines, the biggest file. |
+| `menus` | Root menu, XDG app menu, help, modules, configuration, quit, window manager switcher. XDG submenus are generated at runtime — see below. |
+| `windowops` | Window operation menus (mouse button 2/3, titlebar), screenshot/print functions, screensaver menu. |
+| `panel` | CDE front panel (FvwmButtons-Panel + FvwmButton-CenterPanel), FvwmPager, system tray (stalonetray), xeyes, xlogo, wmclock, task bar (FvwmIconMan), icon placement, desktop names. |
+| `startup` | Locale, IME (ibus), XDG menu generation, background apps. |
+| `images/` | 230 icons. Symlinks: `menu`, `16x16`, `mini`, `bar` → `16x16-kde`; `norm` → `48x48-infox`. |
+| `sounds/` | 8 `.au` files for window events. |
 
-Additional root menu items: Terminal (kitty), Theme Management, Configuration, FVWM Modules, Window Operations, Quit.
+## Critical syntax rules
 
-### Key Bindings (in `bindings`)
+**FVWM variables use `$[VAR]`, not `$VAR`.** Shell-style `$VAR` is treated as a literal string and `Read` will fail silently:
+```fvwm
+# WRONG — file not found
+Read $FVWM_USERDIR/colors
+# RIGHT
+Read $[FVWM_USERDIR]/colors
+```
 
-| Binding | Action |
-|---|---|
-| `Alt+F1` | Root menu |
-| `Alt+F2` | Window list |
-| `Alt+F3` | Window ops menu |
-| `Alt+F4` | Close window |
-| `Alt+F5` | Raise/Lower |
-| `Alt+F6` | Restore |
-| `Alt+F7` | Move |
-| `Alt+F8` | Resize |
-| `Alt+F9` | Iconify |
-| `Alt+F10` | Maximize |
-| `Super+Q` | Close window |
-| `Super+Return` | Launch kitty |
+## FVWM 2.7.0 compatibility gotchas
 
-FVWM modifier codes: `4` = Super (Mod4), `M` = Alt (Mod1), `C` = Ctrl, `S` = Shift, `A` = Any.
+These were removed from this config because they error or warn on 2.7.0:
 
-`KeyMM` is a theme macro that conditionally requires Shift when `bindings.restrict-modifiers.yes` is active.
+| Removed | Reason | Replacement used |
+|---|---|---|
+| `SnapAttraction` (standalone) | DEPRECATED | `Style * SnapAttraction 0` |
+| `SnapGrid` (standalone) | DEPRECATED | `Style * SnapGrid 1 1` |
+| `EdgeResistance scrolling moving` (3-arg) | DEPRECATED | `EdgeResistance delay` + `Style * EdgeMoveDelay` + `Style * EdgeMoveResistance` |
+| `GNOMEUseHints` / `GNOMEIgnoreHints` | Bad style option (GNOME1 support not compiled in this build) | Removed entirely |
+| `HilightIconBackgroundColorset N` | Not a valid Style option in 2.7.0 | Removed; `IconBackgroundColorset` is the only valid variant |
+| `SameType` param to SnapAttraction | Unconsumed argument warning | Dropped |
 
-## Color Scheme System
+## XDG menu is runtime-generated, not hardcoded
 
-Colors are generated at runtime by `FvwmM4` processing `.dp` files from `colors/schemes/`. The active scheme is selected in `colors.cfg` (`option.default=15` = Default). Colorsets are referenced as `$[fg.csN]`, `$[bg.csN]`, `$[shadow.csN]`, `$[hilight.csN]` throughout the theme.
+`menus` contains `Popup "xdg_menu-Accessories"` etc. but does **not** define those menus. They are created at FVWM startup by:
 
-## Application Bindings (`functions-appbind`)
+```fvwm
+PipeRead `xdg_menu --format fvwm2 | sed 's/xterm -e/kitty -e/g'`
+```
 
-All application functions use a 3-button convention:
-- **Button 1** (`FuncFvwmXxx`): Primary app
-- **Button 2** (`FuncFvwm2Xxx`): Secondary app
-- **Button 3** (`FuncFvwm3Xxx`): Tertiary app
+This lives in `startup` (last file loaded). If `xdg_menu` is missing or fails, those submenus will be empty — that's expected, not a bug. Do not hardcode `xdg_menu-*` menu definitions in `menus`.
 
-**Important**: `functions-appbind` still hardcodes `xterm` in many places (FuncFvwmTerminal, FuncFvwmRunInXterm, FuncFvwmViewManPage, etc.). These are independent from the XDG menu kitty substitution.
+## Testing config changes
 
-## Theme Config System (`*.cfg` files)
+No X server running? Use Xvfb for headless validation:
 
-Each `.cfg` file declares a component with:
-- `option+file=` / `option.value+file=` — selectable variants (radio buttons in the theme GUI)
-- `variant+file=` — auto-detected or selectable sub-variants
-- `provides` / `requires` / `depends` — dependency resolution
-- `complements=` — overlay files read after the main component
+```bash
+Xvfb :99 -screen 0 1280x1024x24 &>/dev/null &
+sleep 1
+DISPLAY=:99 timeout 5 fvwm -f ~/.fvwm/config 2>&1 | grep '\[fvwm\]'
+# exit code 124 = timeout = config loaded OK (fvwm ran until killed)
+# any [fvwm][...] ERROR lines = problems
+killall Xvfb
+```
 
-The theme engine (`fvwm-themes-config` / `fvwm-themes-start`) reads these `.cfg` files, resolves dependencies, and generates the RC files (`~/.fvwm/themes-rc-3`, `~/.fvwm/themes/current-main/themes-rc-2`) that FVWM actually loads.
+Zero `[fvwm]` lines = clean load.
 
-**Do not edit the RC files directly** — they are regenerated. Edit the theme component files or use `fvwm-themes-config` to change options.
+## fvwm-themes removal
 
-## XDG Menu Integration
+This config was migrated from fvwm-themes. `fvwm-themes-start`, `fvwm-themes-config`, `fvwm-themes-script` are **not installed**. The `fvwm-themes.desktop` xsession entry exists but its `Exec` binary is missing — use the `fvwm.desktop` xsession entry instead (launches `/usr/bin/fvwm` which auto-finds `~/.fvwm/config`).
 
-The XDG menu is loaded at FVWM startup via `PipeRead` in the RC files. Terminal apps use `kitty` instead of `xterm` via `sed` substitution in the PipeRead command.
+All `FuncFvwmThemes*` functions, theme management menus, `FvwmScript-ThemesCenter`, `FvwmForm-ThemeSettings`, and `FvwmM4` preprocessing have been removed. Colors are hardcoded hex values (pre-expanded from the CDE Cinnamon `.dp` palette).
 
-The RC files are:
-- `~/.fvwm/themes-rc-3` — primary runtime config
-- `~/.fvwm/themes/current-main/themes-rc-2` — backup/alternate runtime config
+## FvwmScript files
 
-Both must be kept in sync for changes to take effect.
+FvwmScript searches `$FVWM_USERDIR` then `$FVWM_DATADIR` (same as `Read`). System scripts in `/usr/share/fvwm/FvwmScript-*` are referenced by `menus`:
+
+- `FvwmScript-BellSetup`, `KeyboardSetup`, `ScreenSetup`, `PointerSetup` — X config
+- `FvwmScript-Colorset` — colorset editor
+- `FvwmScript-FileBrowser` — file browser
+
+Note: `FvwmScript-ColorSelector`, `FontSelector`, `IconBrowser`, `ImageBrowser` are fvwm-themes-only scripts and are **not installed**. They were removed from menus.
+
+## CDE panel and right-bottom widgets
+
+The CDE panel (`FvwmButtons-Panel`) is a 860x77 FvwmButtons at bottom-center. Internal grid is 43 columns x 9 rows with `BoxSize fixed`. Large buttons (3x7) measure 54x57px internally.
+
+Right-bottom widgets (in `panel`), each 60x60 internal with `BorderWidth 3, FvwmBorder` and sunken relief (`Frame -1`, 1px shadow) using Colorset 8 (bg + hi/sh for shadow effect). Geometry offsets include border spacing (6px between buttons = 3px border x 2):
+
+| Widget | FvwmButtons name | Geometry | Swallows | Notes |
+|---|---|---|---|---|
+| wmclock | `FvwmButtons-Clock` | `60x60-198-0` | `wmclock` | `Swallow(NoHints)`, `-24` flag |
+| xlogo | `FvwmButtons-Logo` | `60x60-132-0` | `xlogo` | `Swallow(NoHints)`, `-geometry 1x1-3000-3000` (1:1, fills button) |
+| xeyes | `FvwmButtons-Eyes` | `60x60-66-0` | `xeyes` | `Swallow` (Hints mode, respects aspect ratio). `-geometry 60x40-3000-3000` (3:2 aspect) |
+| System tray | `FvwmButtons-Tray` | `60x60-0-0` | `stalonetray` | `Swallow(NoHints)` forces resize. `~/.stalonetrayrc`: `icon_size 16`, `slot_size 20`, `geometry 1x1-3000-3000` |
+| wmpulsemixer | `FvwmButtons-Mixer` | `60x60-264-0` | `wmpulsemixer` | `Swallow(NoHints)`, `-a` flag (frameless) |
+| wmcube | `FvwmButtons-SysMon` | `60x60-330-0` | `wmsysmon` | `Swallow(NoHints)`. Replaces wmcube which didn't render in Swallow |
+
+Colorset 8 defines `hi` (hilight) and `sh` (shadow) colors for the sunken relief border — creates an inset shadow effect so content appears recessed into the button. `Frame -1` = 1px sunken relief (negative Frame inverts relief to sunken). Use `Swallow(NoHints)` for apps that should fill the button completely (stalonetray, xlogo); use plain `Swallow` (Hints mode) for apps with fixed aspect ratios (xeyes).
+
+Both are started/stopped in `FuncFvwmStartThemeModules` / `FuncFvwmStopThemeModules`. The `NoHints` swallow flag is required — stalonetray and xeyes report their own size hints, which FvwmButtons must override to fit 54x57.
+
+FvwmPager (`FvwmPager-Single`) is at `242x101-0-66` (right-bottom, above the tray buttons), `BorderWidth 3, FvwmBorder`.
+
+Task bar (`FvwmIconMan-TaskBar`) is at the top of the screen (`+0+0`), shows open windows as buttons with `Format "%t"` (window title). Uses Colorset 10/11/12 for plain/focus/select states. `Resolution screen` shows only windows on current screen. `DontShow` excludes FVWM module windows. Mouse bindings: left=Focus, middle=Iconify, right=Close.
+
+## Missing system commands
+
+`xlock` and `xscreensaver-command` are not installed. The screensaver menu in `windowops` references them — those menu items will fail silently. Install `xlockmore` or `xscreensaver` if needed.
+
+## Session manager
+
+Uses `xsm`. Quit menu sends `killall -TERM xsm` / `killall -USR1 xsm` (save session). `SESSION_MANAGER_NAME=xsm` is set in `settings`.

@@ -4,7 +4,7 @@ static char *panel-iconify[] = {
 "    11     6        3            1",
 /* colors */
 "  c None",
-"# c #505050",
+"# c #6A6A7A",
 ". c #d0d0d0",
 /* pixels */  
 "     #     ",  

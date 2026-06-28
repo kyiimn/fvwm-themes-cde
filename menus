@@ -1,23 +1,37 @@
+# =============================================================================
+# menus — 애플리케이션 메뉴 설정
+# fvwm-themes 의존 항목 제거, 창 조작 메뉴는 windowops로 분리
+# 원본: themes/cde/menus + themes/cde/menus-programs
+#        + settings/session-manager/xsm (MenuFvwmQuit)
+# XDG 애플리케이션 메뉴(xdg_menu-*)는 startup에서 PipeRead xdg_menu 로
+# 실시간 생성됨 — 이 파일에 하드코딩하지 않음
+# =============================================================================
+
+# ----------------------------------------------------------------------------
+# Root Menu
+# ----------------------------------------------------------------------------
+
 DestroyMenu MenuFvwmRoot
-AddToMenu   MenuFvwmRoot "Root Menu" Title
+AddToMenu   MenuFvwmRoot "Workspace Menu" Title
 + "&Terminal%menu/terminal.xpm%"		Exec exec kitty
 + "&Web Browser%menu/www.xpm%"		Exec exec google-chrome-canary
 + "&File Manager%menu/file-manager.xpm%"	Exec exec xfile
 + "Dev &IDE%menu/development.xpm%"		Exec exec antigravity-ide
-+ "&DB Browser%menu/database.xpm%"		Exec exec dbeaver
++ "&DB Browser%menu/viewer.xpm%"		Exec exec dbeaver
 + "" Nop
 + "&Applications%menu/programs.xpm%"		Popup MenuFvwmApplications
 + "" Nop
-+ "&Theme Management%menu/themes.xpm%"		Popup MenuFvwmThemes
 + "&Configuration%menu/configuration.xpm%"	Popup MenuFvwmConfiguration
 + "" Nop
 + "FVWM &Modules%menu/modules.xpm%"		Popup MenuFvwmModules
 + "&Window Operations%menu/window.xpm%"		Popup MenuFvwmWindowOps
++ "&Screen Saver%menu/display.xpm%"		Popup MenuFvwmScreenSaver
 + "" Nop
 + "&Quit FVWM%menu/quit.xpm%"			Popup MenuFvwmQuit
 
 # ----------------------------------------------------------------------------
-# ---------- Applications (XDG)
+# Applications (XDG)
+# ----------------------------------------------------------------------------
 
 DestroyMenu MenuFvwmApplications
 AddToMenu   MenuFvwmApplications "Applications" Title
@@ -33,22 +47,8 @@ AddToMenu   MenuFvwmApplications "Applications" Title
 + "&Settings%menu/configuration.xpm%"		Popup "xdg_menu-Settings"
 
 # ----------------------------------------------------------------------------
-# ---------- Shells
-
-# This menu is in the separated component menus-programs
-
+# Help
 # ----------------------------------------------------------------------------
-# ---------- Programs
-
-# This menu is in the separated component menus-programs
-
-# ----------------------------------------------------------------------------
-# ---------- System
-
-# This menu is in the separated component menus-programs
-
-# ----------------------------------------------------------------------------
-# ---------- Help
 
 DestroyMenu MenuFvwmHelp
 AddToMenu   MenuFvwmHelp "Help" Title
@@ -67,12 +67,6 @@ AddToMenu   MenuFvwmWebPages
 + "%menu/information.xpm%Screenshots"  FuncFvwmOpenURL http://www.fvwm.org/screenshots/
 + "%menu/information.xpm%Download"     FuncFvwmOpenURL http://www.fvwm.org/download.html
 + "%menu/information.xpm%FAQ"          FuncFvwmOpenURL http://www.fvwm.org/generated/FAQ.html
-+ "FVWM Themes Web Pages" Title
-+ "%menu/information.xpm%Home Page"    FuncFvwmOpenURL http://fvwm-themes.sourceforge.net/
-+ "%menu/information.xpm%Project Page" FuncFvwmOpenURL https://sourceforge.net/projects/fvwm-themes/
-+ "%menu/information.xpm%Screenshots"  FuncFvwmOpenURL http://fvwm-themes.sourceforge.net/screenshots/
-+ "%menu/information.xpm%Download"     FuncFvwmOpenURL https://sourceforge.net/project/showfiles.php?group_id=1738
-+ "%menu/information.xpm%FAQ"          FuncFvwmOpenURL http://fvwm-themes.sourceforge.net/doc/FAQ
 
 DestroyMenu MenuFvwmManPages
 AddToMenu   MenuFvwmManPages "FVWM Man Pages" Title
@@ -121,16 +115,10 @@ AddToMenu   MenuFvwmManPages "FVWM Man Pages" Title
 + "%menu/help.xpm%fvwm-menu-directory" FuncFvwmViewManPage fvwm-menu-directory
 + "%menu/help.xpm%fvwm-menu-headlines" FuncFvwmViewManPage fvwm-menu-headlines
 + "%menu/help.xpm%fvwm-menu-xlock"     FuncFvwmViewManPage fvwm-menu-xlock
-+ "" Nop
-+ "%menu/help.xpm%fvwm-themes-config"  FuncFvwmViewManPage fvwm-themes-config
-+ "%menu/help.xpm%fvwm-themes-com"     FuncFvwmViewManPage fvwm-themes-com
-+ "%menu/help.xpm%fvwm-themes-images"  FuncFvwmViewManPage fvwm-themes-images
-+ "%menu/help.xpm%fvwm-themes-menuapp" FuncFvwmViewManPage fvwm-themes-menuapp
-+ "%menu/help.xpm%fvwm-themes-root"    FuncFvwmViewManPage fvwm-themes-root
-+ "%menu/help.xpm%fvwm-themes-start"   FuncFvwmViewManPage fvwm-themes-start
 
 # ----------------------------------------------------------------------------
-# ---------- Modules
+# Modules Menu
+# ----------------------------------------------------------------------------
 
 DestroyMenu MenuFvwmModules
 AddToMenu   MenuFvwmModules "FVWM Modules" Title
@@ -151,7 +139,6 @@ AddToMenu   MenuFvwmStartRegularModules "Regular Modules" Title
 + "&Debug Console%menu/development.xpm%"	Module FvwmDebug --xconsole
 + "&Identify%menu/window-identify.xpm%"		Module FvwmIdent
 + "&ScrollBar (1/2 app)%menu/window-resize.xpm%"  Module FvwmScroll 2 2
-# FVWM has problems with '%' escaping...
 + "%menu/window-resize.xpm%&ScrollBar (75%% scr)" Module FvwmScroll 75p 75p
 + "Auto Raise (1/2 sec)%menu/window-raise.xpm%"  \
 	FuncFvwmRestartModule 'FvwmAuto 500 "Silent Raise" Nop'
@@ -161,7 +148,6 @@ AddToMenu   MenuFvwmStartRegularModules "Regular Modules" Title
 + "&Forms%menu/utility.xpm%"                Popup  MenuFvwmForms
 + "&Applets%menu/utility.xpm%"              Popup  MenuFvwmApplets
 + "" Nop
-# defined in settings/{autoraise,soud-player,events-handler}/*
 FuncFvwmAddToMenusFvwmAutoRaise
 FuncFvwmAddToMenusStartSoundEffect
 FuncFvwmAddToMenusStartFvwmEvent-Events
@@ -197,39 +183,12 @@ AddToMenu   MenuFvwmApplets "FvwmScript Applets" Title
 + "DigitalClock%menu/clock.xpm%" Module FvwmScript FvwmApplet-DigitalClock
 + "Mixer%menu/sound.xpm%"	 Module FvwmScript FvwmApplet-Mixer
 
-
-# -----------------------------------------------------------------------------
-# ---------- Configuration Menus
-DestroyFunc FuncFvwmFormThemeSettings
-AddToFunc   FuncFvwmFormThemeSettings
-+ I KillModule FvwmForm FvwmForm-ThemeSettings
-+ I Module FvwmForm FvwmForm-ThemeSettings
-
-DestroyFunc FuncFvwmStartGtkThemeSettings
-AddToFunc   FuncFvwmStartGtkThemeSettings
-+ I KillModule FvwmGtk FvwmGtk-Themes
-+ I Read FvwmGtk-Themes
-+ I ModuleSynchronous FvwmGtk FvwmGtk-Themes
-
-DestroyFunc FuncFvwmGtkThemeSettings 
-AddToFunc   FuncFvwmGtkThemeSettings
-+ I FuncFvwmStartGtkThemeSettings
-+ I DestroyFunc FuncFvwmStartGtkThemeSettings
-+ I AddToFunc   FuncFvwmStartGtkThemeSettings
-+ I SendToModule FvwmGtk-Themes SettingsDialog
+# ----------------------------------------------------------------------------
+# Configuration Menu (fvwm-themes 의존 항목 제거)
+# ----------------------------------------------------------------------------
 
 DestroyMenu MenuFvwmConfiguration
 AddToMenu   MenuFvwmConfiguration "Configuration" Title
-+ "Themes Center GUI%menu/themes.xpm%" \
-  FvwmScript FvwmScript-ThemesCenter --text-colorset 36 --viewer-colorset 33
-+ "Global Feel GUI%menu/configuration.xpm%" FvwmScript \
-	FvwmScript-GlobalFeel --text-colorset 36 --icon-colorset 5 \
-	--viewer-colorset 33
-+ "Theme Settings (form)%menu/themes.xpm%" FuncFvwmFormThemeSettings
-+ "Theme Settings (gtk)%menu/themes.xpm%"  FuncFvwmWithGtk FuncFvwmGtkThemeSettings
-+ "&Menu Editor (Personal)%menu/editor.xpm%"	  FvwmScript FvwmScript-Menus \
-		--text-colorset 36 --icon-colorset 5 --viewer-colorset 33
-+ "" Nop
 + "&Root Cursor%menu/display.xpm%"	Module FvwmForm FvwmForm-RootCursor
 + "Form &Defaults%menu/configuration.xpm%"	Module FvwmForm FvwmForm-Form
 + "Control &Animation%menu/window-iconify.xpm%"	Popup MenuFvwmAnimate
@@ -237,11 +196,7 @@ AddToMenu   MenuFvwmConfiguration "Configuration" Title
 + "" Nop
 + "&Utilities%menu/utility.xpm%"		Popup MenuFvwmConfigUtilities
 + "" Nop
-+ "Restore Theme &Background%menu/display.xpm%"	FuncFvwmStartThemeBackground
-+ "Restore Theme &Cursors%menu/display.xpm%"	PipeRead `printf 'Read '; fvwm-themes-config --component cursors --show-value read-file`
 + "Show All Colorsets	Shift-Ctrl-F8%menu/colors.xpm%" FuncFvwmShowAllColorsets
-+ "Show Current Palette	Shift-Ctrl-F9%menu/colors.xpm%" FuncFvwmShowColourTable
-# settings/iconstyles
 FuncFvwmAddToMenusWMIcons
 
 DestroyMenu MenuFvwmXConfiguration
@@ -253,222 +208,61 @@ AddToMenu   MenuFvwmXConfiguration "X Configuration" Title
 
 DestroyMenu MenuFvwmConfigUtilities
 AddToMenu   MenuFvwmConfigUtilities "Configuration Utilities" Title
-+ "&Color Selector%menu/colors.xpm%"	FvwmScript FvwmScript-ColorSelector \
-	--text-colorset 36 --viewer-colorset 33
-+ "&Font Selector%menu/font.xpm%"	FvwmScript FvwmScript-FontSelector \
-	--text-colorset 36 --viewer-colorset 33
-+ "&Icon Browser%menu/image-viewer.xpm%" FvwmScript FvwmScript-IconBrowser \
-	--text-colorset 36 --icon-colorset 5 --launched 0 \
-	--dir $[FT_DATADIR]/images/
-+ "&Image Browser%menu/image-viewer.xpm%" FvwmScript FvwmScript-ImageBrowser \
-	--text-colorset 36 --launched 0 --dir $[FT_DATADIR]/images/
++ "&Colorset Editor%menu/colors.xpm%"	FvwmScript FvwmScript-Colorset
++ "&File Browser%menu/file-manager.xpm%" FvwmScript FvwmScript-FileBrowser
 
-# -----------------------------------------------------------------------------
-# ---------- MenuFvwmQuit
+# ----------------------------------------------------------------------------
+# Quit Menu (session-manager/xsm)
+# ----------------------------------------------------------------------------
 
 DestroyMenu MenuFvwmQuit
-AddToMenu   MenuFvwmQuit "Really Quit FVWM?" Title
-+ "&Restart%menu/restart.xpm%"		Restart
-+ "&Restart Other%menu/restart.xpm%"	Popup MenuFvwmWindowManager
+AddToMenu   MenuFvwmQuit "Really Quit Session?" Title
++ "&Restart%menu/restart.xpm%"          Restart
++  "" Nop
++ "Re&fresh Screen%menu/refresh.xpm%"   Refresh
++ "Re&capture Screen%menu/refresh.xpm%" Recapture
 + "" Nop
-+ "Re&fresh Screen%menu/refresh.xpm%"	Refresh
-+ "Re&capture Screen%menu/refresh.xpm%"	Recapture
-+ "" Nop
-+ "&Yes, Really Quit%menu/choice-yes.xpm%" Quit
-+ "&No, Don't Quit%menu/choice-no.xpm%"    Nop
++ "&Yes, Really Quit%menu/choice-yes.xpm%"           Exec exec killall -TERM xsm
++ "Yes, Quit and &Save Session%menu/choice-yes.xpm%" Exec exec killall -TERM xsm
++ "Quit FVWM &Only%menu/quit.xpm%"      Quit
++ "&Save Session Only%menu/windows.xpm%" Exec exec killall -USR1 xsm
++  "" Nop
++ "&No, Don't Quit%menu/choice-no.xpm%" Nop
 
-# -----------------------------------------------------------------------------
-# ---------- MenuFvwmWindow*
+# ----------------------------------------------------------------------------
+# WindowManager (menus-programs, fvwm-themes-start 제거)
+# ----------------------------------------------------------------------------
 
-# This defines all window operations
-DestroyMenu MenuFvwmWindowOps
-AddToMenu   MenuFvwmWindowOps "Window Operations" Title
-+ "&Move%menu/window-move.xpm%"                 Move
-+ "&Resize%menu/window-resize.xpm%"             Resize
-+ "(De)&Iconify%menu/window-iconify.xpm%"       Iconify
-+ "(Un)Ma&ximize%menu/window-maximize.xpm%"     Maximize
-+ "(Un)Shade%menu/window-shade.xpm%"            WindowShade
-+ "(Un)Stick%menu/window-stick.xpm%"            Stick
-+ "R&aise%menu/window-raise.xpm%"               Raise
-+ "&Lower%menu/window-lower.xpm%"               Lower
-+ "" Nop
-+ "&Delete%menu/window-delete.xpm%"             Delete
-+ "&Close%menu/window-close.xpm%"               Close
-+ "Destroy%menu/window-destroy.xpm%"            Destroy
-+ "" Nop
-+ "Move to Page%menu/window-move.xpm%"          Popup MenuFvwmWindowMove
-+ "Group Operations%menu/windows.xpm%"          Popup MenuFvwmWindowGroupOps
-+ "Window Style%menu/window.xpm%"               Popup MenuFvwmWindowStyle
-+ "Maximize Window%menu/window-maximize.xpm%"   Popup MenuFvwmWindowMaximize
-+ "Refresh Window%menu/refresh.xpm%"         	Popup MenuFvwmWindowRefresh
-+ "Rearrange All%menu/refresh.xpm%"          	Popup MenuFvwmRearrangeWindows
-+ "Window Utility%menu/utility.xpm%"            Popup MenuFvwmWindowUtility
-+ "" Nop
-+ "Identify%menu/window-identify.xpm%"          Module FvwmIdent
-+ "Switch to...%menu/windows.xpm%"              WindowList
+DestroyModuleConfig FvwmForm-Restart: *
+*FvwmForm-Restart: WarpPointer
+*FvwmForm-Restart: Line	left
+*FvwmForm-Restart: Text	"Window Manager command"
+*FvwmForm-Restart: Line	expand
+*FvwmForm-Restart: Input	command 30 ""
+*FvwmForm-Restart: Line	expand
+*FvwmForm-Restart: Line	expand
+*FvwmForm-Restart: Button	quit "Restart"
+*FvwmForm-Restart: Command	Restart $(command)
+*FvwmForm-Restart: Button	quit "Cancel" ^[
+*FvwmForm-Restart: Command	Nop
 
-# A trimmed down version of MenuFvwmWindowOps, good for binding to decorations
-DestroyMenu MenuFvwmWindowOps2
-AddToMenu   MenuFvwmWindowOps2
-+ "Restore	Alt-F6%menu/window.xpm%"           FuncFvwmRestore
-+ "&Move	Alt-F7%menu/window-move.xpm%"      Move
-+ "&Resize	Alt-F8%menu/window-resize.xpm%"    Resize
-+ "&Iconify	Alt-F9%menu/window-iconify.xpm%"   Iconify
-+ "Ma&ximize	Alt-F10%menu/window-maximize.xpm%" Maximize
-+ "R&aise	Alt-F5%menu/window-raise.xpm%"     RaiseLower
+DestroyMenu MenuFvwmWindowManager
+AddToMenu   MenuFvwmWindowManager "Window Managers" Title
++ "&fvwm%menu/windows.xpm%"			Restart fvwm -s
++ "&fvwm1%menu/windows.xpm%"			Restart fvwm1 -s
++ "&fvwm95%menu/windows.xpm%"			Restart fvwm95 -s
 + "" Nop
-+ "&Close	Alt-F4%menu/window-close.xpm%"     Close
++ "&afterstep%menu/windows.xpm%"		Restart afterstep
++ "&blackbox%menu/windows.xpm%"		Restart blackbox
++ "&enlightenment%menu/windows.xpm%"		Restart enlightenment
++ "&flwm%menu/windows.xpm%"			Restart flwm
++ "&icewm%menu/windows.xpm%"			Restart icewm
++ "&mwm%menu/windows.xpm%"			Restart mwm
++ "&olvwm%menu/windows.xpm%"			Restart olvwm
++ "&sawfish%menu/windows.xpm%"		Restart sawfish
++ "&twm%menu/windows.xpm%"			Restart twm
++ "&wmaker%menu/windows.xpm%"			Restart wmaker
++ "&xfwm%menu/windows.xpm%"			Restart xfwm
 + "" Nop
-+ "Identify	Alt-F11%menu/window-identify.xpm%" Module FvwmIdent
-+ "More&...	Alt-F3%menu/window.xpm%"           Menu MenuFvwmWindowOps This 0 0
-
-# Someone may prefer the version without menu icons, like in mwm
-DestroyMenu MenuFvwmWindowOps3
-AddToMenu   MenuFvwmWindowOps3
-+ "Restore	Alt-F6"  FuncFvwmRestore
-+ "&Move	Alt-F7"  Move
-+ "&Resize	Alt-F8"  Resize
-+ "&Iconify	Alt-F9"  Iconify
-+ "Ma&ximize	Alt-F10" Maximize
-+ "R&aise	Alt-F5"  RaiseLower
-+ "" Nop
-+ "&Close	Alt-F4"  Close
-+ "" Nop
-+ "Identify	Alt-F11" Module FvwmIdent
-+ "More&...	Alt-F3"  Menu MenuFvwmWindowOps This 0 0
-
-# Resource window group operations for the root menu and buttons
-DestroyMenu  MenuFvwmWindowGroupOps
-AddToMenu    MenuFvwmWindowGroupOps "Resource Group Ops" Title
-+ "&Iconify%menu/window-iconify.xpm%"   Pick All ($r) Iconify on
-+ "De&Iconify%menu/window-iconify.xpm%" Pick All ($r) Iconify off
-+ "&Shade%menu/window-shade.xpm%"       Pick All ($r) WindowShade on
-+ "Un&Shade%menu/window-shade.xpm%"     Pick All ($r) WindowShade off
-+ "R&aise%menu/window-raise.xpm%"       Pick All ($r) Raise
-+ "Lo&wer%menu/window-lower.xpm%"       Pick All ($r) Lower
-+ "" Nop
-+ "&Delete%menu/window-delete.xpm%"     Pick All ($r) Delete
-+ "&Close%menu/window-close.xpm%"       Pick All ($r) Close
-+ "Destroy%menu/window-destroy.xpm%"    Pick All ($r) Destroy
-+ "" Nop
-+ "Quick Move To ...%menu/window-move.xpm%" Popup MenuFvwmWindowGroupQuickMove
-
-DestroyMenu MenuFvwmWindowStyle
-AddToMenu   MenuFvwmWindowStyle "Window Style" Title
-+ "%menu/window.xpm%TitleAtTop"    WindowStyle TitleAtTop
-+ "%menu/window.xpm%TitleAtBottom" WindowStyle TitleAtBottom
-+ "%menu/window.xpm%Title"         WindowStyle Title
-+ "%menu/window.xpm%NoTitle"       WindowStyle NoTitle
-+ "" Nop
-+ "%menu/window.xpm%FvwmBorder"           WindowStyle FvwmBorder
-+ "%menu/window.xpm%MWMBorder"            WindowStyle MWMBorder
-+ "%menu/window.xpm%DepressableBorder"    WindowStyle DepressableBorder
-+ "%menu/window.xpm%FirmBorder"           WindowStyle FirmBorder
-+ "%menu/window.xpm%Handles"              WindowStyle Handles
-+ "%menu/window.xpm%NoHandles"            WindowStyle NoHandles
-+ "%menu/window.xpm%BorderWidth 0"        WindowStyle BorderWidth 0
-+ "%menu/window.xpm%BorderWidth 5"        WindowStyle BorderWidth 5
-+ "%menu/window.xpm%HandleWidth 0"        WindowStyle HandleWidth 0
-+ "%menu/window.xpm%HandleWidth 7"        WindowStyle HandleWidth 7
-+ "" Nop
-+ "%menu/window-resize.xpm%ResizeOpaque"  WindowStyle ResizeOpaque
-+ "%menu/window-resize.xpm%ResizeOutline" WindowStyle ResizeOutline
-+ "%menu/mouse.xpm%SloppyFocus"           WindowStyle SloppyFocus
-+ "%menu/mouse.xpm%ClickToFocus"          WindowStyle ClickToFocus
-+ "%menu/mouse.xpm%MouseFocus"            WindowStyle MouseFocus
-+ "%menu/mouse.xpm%NeverFocus"            WindowStyle NeverFocus
-
-DestroyMenu MenuFvwmWindowMaximize
-AddToMenu   MenuFvwmWindowMaximize "Maximize Window" Title
-+ "%menu/window-maximize.xpm%Maximize Fully	Alt-F10" Maximize On 100 100
-+ "%menu/window-maximize.xpm%Unmaximize 	Alt-F10" Maximize Off
-+ "" Nop
-+ "%menu/window-maximize.xpm%Maximize Partially" \
-	Pick FuncFvwmSimpleMaximizePartially On
-+ "%menu/window-maximize.xpm%Maximize Vertically" \
-	Pick FuncFvwmSimpleMaximizeVertically On
-+ "%menu/window-maximize.xpm%Maximize Horizontally" \
-	Pick FuncFvwmSimpleMaximizeHorizontally On
-+ "" Nop
-# these bound functions do not seem to work well if used in an incremental way.
-+ "%menu/window-maximize.xpm%Maximize Grow"        Maximize On grow grow
-+ "%menu/window-maximize.xpm%Maximize Grow Vert."  Maximize On    0 grow
-+ "%menu/window-maximize.xpm%Maximize Grow Horiz." Maximize On grow    0
-+ "" Nop
-+ "%menu/window-maximize.xpm%Maximize Full Screen	Shift-Ctrl-F11" Pick FuncFvwmMaximizeFullScreen
-+ "%menu/window-maximize.xpm%Unmaximize Full Screen	Shift-Ctrl-F11" Pick FuncFvwmMaximizeFullScreen
-
-DestroyMenu MenuFvwmWindowRefresh
-AddToMenu   MenuFvwmWindowRefresh "Refresh Window" Title
-+ "%menu/refresh.xpm%RefreshWindow"    RefreshWindow
-+ "%menu/refresh.xpm%RecaptureWindow"  RecaptureWindow
-+ "%menu/refresh.xpm%PlaceAgain"       PlaceAgain anim
-+ "" Nop
-+ "%menu/window.xpm%Restore"              FuncFvwmRestore
-
-# olicha: maybe we have to define function in "functions-appbind" for the
-#  FvwmRearrange entries of this menu 
-# migo: and maybe move these entries to MenuFvwmWindowUtility menu?
-DestroyMenu MenuFvwmRearrangeWindows
-AddToMenu   MenuFvwmRearrangeWindows "Rearrange Windows" Title
-+ "%menu/refresh.xpm%&Cascade" FvwmRearrange -cascade -m 3 3 -incx 2
-+ "%menu/refresh.xpm%&PlaceAgain" All (CurrentPage !Sticky) PlaceAgain anim
-+ "" Nop
-+ "%menu/refresh.xpm%Tile &horizontally" FvwmRearrange -tile -h -m 2 2 98 98
-+ "%menu/refresh.xpm%Tile &vertically"   FvwmRearrange -tile    -m 2 2 98 98
-+ "" Nop
-+ "%menu/refresh.xpm%Arrange Icons" All (CurrentDesk Iconic) RecaptureWindow
-
-DestroyFunc FuncFvwmRaiseAndExec
-AddToFunc   FuncFvwmRaiseAndExec
-+ I Raise
-+ I Exec $*
-
-DestroyFunc FuncFvwmWindowPrint
-AddToFunc   FuncFvwmWindowPrint
-+ I FuncFvwmRaiseAndExec which xdpr >/dev/null 2>&1 && (xdpr -id $[w.id]; true) || (import -window $[w.id] - | lpr)
-
-DestroyFunc FuncFvwmWindowPrintReverse
-AddToFunc   FuncFvwmWindowPrintReverse
-+ I FuncFvwmRaiseAndExec which xdpr >/dev/null 2>&1 && (xdpr 1/2 -h -rv -id $[w.id]; true) || (import -window $[w.id] -rotate 90 - | lpr)
-
-DestroyFunc FuncFvwmWindowCreateScreenshot
-AddToFunc   FuncFvwmWindowCreateScreenshot
-# Can't use PipeRead here if we want to use this function from mini-icon button
-#+ I PipeRead `import -frame -window $[w.id] /tmp/$USER-shot-window-$[w.id].png`
-+ I FuncFvwmShowMessage "Screenshot Info for window $[w.id]" "You should have 'import' utility from ImageMagick.^nCheck the screenshot in /tmp/$USER-shot-window-$[w.id].png"
-+ I Wait "Screenshot Info for window $[w.id]"
-+ I FuncFvwmRaiseAndExec import -frame -window $[w.id] /tmp/$USER-shot-window-$[w.id].png
-
-DestroyFunc FuncFvwmDesktopCreateScreenshot
-AddToFunc   FuncFvwmDesktopCreateScreenshot
-+ I Pick (CirculateHit) Nop
-+ I PipeRead `import -window root /tmp/$USER-shot-desktop.png`
-+ I FuncFvwmShowMessage "Screenshot Info for the desktop" "You should have 'import' utility from ImageMagick.^nCheck the screenshot in /tmp/$USER-shot-desktop.png"
-
-DestroyMenu MenuFvwmWindowUtility
-AddToMenu   MenuFvwmWindowUtility "Window Utility" Title
-+ "%menu/window.xpm%Create &Screenshot"   Pick (CirculateHit) FuncFvwmWindowCreateScreenshot
-+ "%menu/display.xpm%&Desktop Screenshot" Pick (CirculateHit) FuncFvwmDesktopCreateScreenshot
-+ "" Nop
-+ "%menu/printing.xpm%&Print"             Pick (CirculateHit) FuncFvwmWindowPrint
-+ "%menu/printing.xpm%Print &Reverse"     Pick (CirculateHit) FuncFvwmWindowPrintReverse
-+ "" Nop
-+ "%menu/window-raise.xpm%StaysOnTop"     Pick (CirculateHit) Layer 0 6
-+ "%menu/window-raise.xpm%Layer +1"       Pick (CirculateHit) Layer +1
-+ "%menu/window.xpm%StaysPut"             Pick (CirculateHit) Layer 0 4
-+ "%menu/window-lower.xpm%Layer -1"       Pick (CirculateHit) Layer -1
-+ "%menu/window-lower.xpm%StaysOnBottom"  Pick (CirculateHit) Layer 0 2
-+ "" Nop
-+ "%menu/window-resize.xpm%Scroll&Bar (1/2 app)"  Pick Module FvwmScroll 2 2
-+ "%menu/window-resize.xpm%ScrollBar (&75%% scr)" Pick Module FvwmScroll 75p 75p
-
-# -----------------------------------------------------------------------------
-# ---------- MenuFvwmWebBrowsing*
-
-DestroyMenu MenuFvwmWebBrowsing
-AddToMenu   MenuFvwmWebBrowsing "Web Browsing" Title
-+ "%menu/www.xpm%Web Browsers" Popup MenuFvwmWebBrowsers
-+ "%menu/www.xpm%FVWM Web Pages" Popup MenuFvwmWebPages
-+ "" Nop
-+ "%menu/www.xpm%Set Default Browser" FuncFvwmShowMessage "Setting your default browser" "There is no dialog to change the default browser yet.^nPlease do it manually. Put these 8 lines to^n^t~/.fvwm/themes/personal/functions-appbind-extra^n^n# used to open url^nDestroyFunc FuncFvwmOpenURL^nAddToFunc   FuncFvwmOpenURL^n+ I Exec exec mozilla '^d0'^n^n# used to start browser in panels and stroke^nDestroyFunc FuncFvwmWWW^nAddToFunc   FuncFvwmWWW^n+ I Exec exec opera"
++ "Just &xterm%menu/terminal.xpm%"         	Restart xterm
++ "More&...%menu/windows.xpm%"            	FvwmForm FvwmForm-Restart
