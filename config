@@ -86,7 +86,7 @@ Read $[FVWM_USERDIR]/startup
 
 DestroyFunc StartFunction
 AddToFunc   StartFunction
-+ I Module FvwmBanner
+# + I Module FvwmBanner
 
 DestroyFunc InitFunction
 AddToFunc   InitFunction
@@ -97,9 +97,10 @@ AddToFunc   InitFunction
 + I FuncFvwmStartWindowButtons
 + I FuncFvwmStartFvwmEvent-Events
 + I FuncFvwmStartThemeModules
-+ I Exec exec ibus-daemon -drx
-+ I Schedule 2000 Exec exec 1password --silent
-+ I Schedule 3000 Exec exec telegram-desktop -startintray
+# + I Exec exec ibus-daemon -drx
+# + I Exec exec 1password --silent
+# + I Exec exec telegram-desktop -startintray
+# + I Exec exec sh -c 'pgrep -x oneko > /dev/null || exec oneko'
 
 DestroyFunc RestartFunction
 AddToFunc   RestartFunction
@@ -120,9 +121,10 @@ AddToFunc   SessionInitFunction
 + I FuncFvwmStartWindowButtons
 + I FuncFvwmStartFvwmEvent-Events
 + I FuncFvwmStartThemeModules
-+ I Exec exec ibus-daemon -drx
-+ I Schedule 2000 Exec exec 1password --silent
-+ I Schedule 3000 Exec exec telegram-desktop -startintray
++ I Schedule 5000 Exec exec ibus-daemon -drx
++ I Schedule 5000 Exec exec 1password --silent
++ I Schedule 5000 Exec exec telegram-desktop -startintray
++ I Schedule 5000 Exec exec sh -c 'pgrep -x oneko > /dev/null || exec oneko'
 
 DestroyFunc SessionRestartFunction
 AddToFunc   SessionRestartFunction
