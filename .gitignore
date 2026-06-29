@@ -1,0 +1,5 @@
+# Codegraph index cache
+.codegraph/
+
+# OhMyOpenCode working directory
+.omo/

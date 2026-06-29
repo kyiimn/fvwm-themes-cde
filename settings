@@ -47,7 +47,7 @@ AddToFunc   KeyMM
 # ----------------------------------------------------------------------------
 
 # 작업표시줄(상단 34px)과 CDE 패널(하단 83px) 영역 예약 — 창 최대화 시 가리지 않음
-EWMHBaseStruts 0 0 26 83
+EWMHBaseStruts 0 0 26 0
 
 Style * ClickToFocus, ClickToFocusPassesClick, ClickToFocusRaises, MouseFocusClickRaises
 ColormapFocus FollowsMouse
@@ -813,6 +813,7 @@ Key Return	A	4	Exec exec kitty
 Key C     	A	4	Exec exec antigravity-ide
 Key E     	A	4	Exec exec xfile
 Key I     	A	4	Exec exec google-chrome-canary
+Key Space	A	4	Next (FvwmButtons-Panel, CirculateHit) Raise
 KeyMM F5  	A	M SM	RaiseLower
 KeyMM F6  	A	M SM	FuncFvwmRestore
 KeyMM F7  	A	M SM	Move
@@ -1366,12 +1367,12 @@ AddToFunc   FuncFvwmResetHeadlines
 # ----------------------------------------------------------------------------
 
 # ----------------------------------------------------------------------------
-# Settings — Banner (enabled)
+# Settings — Banner (disabled)
 # ----------------------------------------------------------------------------
 
-*FvwmBanner: Pixmap $[FVWM_USERDIR]/images/banner/fvwm-logo-clearglass.png
-*FvwmBanner: Timeout 5
-AddToFunc StartFunction I Module FvwmBanner
+# *FvwmBanner: Pixmap $[FVWM_USERDIR]/images/banner/fvwm-logo-clearglass.png
+# *FvwmBanner: Timeout 5
+# AddToFunc StartFunction I Module FvwmBanner
 
 Style "FvwmBanner" StaysOnTop, Sticky
 
